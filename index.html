@@ -223,6 +223,74 @@
   .counting .count-final{opacity:0}
   .counting .count-frame{display:block;position:absolute;inset:0;pointer-events:none;user-select:none}
 }
+/* Brand highlights */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.highlights{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;background:#111218;color:white;height:clamp(395px,38vw,464px);margin-bottom:18px;--pad:clamp(26px,4vw,54px)}
+.scene,.scene img,.feature-ui{position:absolute;inset:0;width:100%;height:100%}
+.scene{opacity:0;transition:opacity .9s;z-index:-2}
+.current .scene{opacity:1}
+.scene img:first-child{object-fit:cover;transform:scale(1.12);filter:blur(32px);opacity:.78}
+.scene img+img{left:auto;width:61%;object-fit:contain}
+.feature:first-child .scene img+img{object-fit:cover;object-position:50% 46%;width:68%}
+.highlights:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#090a10e6 0%,#090a1099 33%,transparent 62%)}
+.legend{position:absolute;left:var(--pad);top:47%;transform:translateY(-50%);width:45%;text-shadow:0 1px 14px #0004}
+.legend span{display:block;font-size:17px;font-weight:550;margin-bottom:9px}
+.legend h3{font-size:clamp(36px,4.5vw,60px);letter-spacing:-.047em;text-wrap:balance}
+.feature-ui{display:flex;flex-direction:column;padding:var(--pad);align-items:flex-start}
+.feature-ui .eyebrow{color:#fff;opacity:.86}
+.controls,.networks,.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.feature-ui .controls{margin-top:auto}
+.feature-ui .origin{position:absolute;bottom:var(--pad);right:var(--pad);min-height:44px;padding:9px 19px}
+.controls .position{font-size:13px;font-weight:600;letter-spacing:.06em;font-variant-numeric:tabular-nums;margin-inline:8px}
+.btn.round{width:44px;min-height:44px;padding:0}
+:is(.highlights,#gallery) .btn{color:white;border-color:#fff5;box-shadow:inset 0 1px 1px #fff5,0 2px 9px #0002;background:linear-gradient(165deg,#ffffff36,#ffffff08),#13151b7d}
+.playback svg{stroke-width:4}
+.work-art img,.work-art video{display:block;width:100%;height:100%;object-fit:cover;min-height:0;object-position:50% 34%}
+.work-art{grid-template-rows:100%}
+.work-copy{display:flex;flex:1;flex-direction:column}
+.work-copy p{margin-bottom:15px}
+.samples{margin-top:auto}
+.samples :is(button,a){display:inline-flex;align-items:center;gap:4px;min-height:44px;color:#175bbb;font-size:14px;line-height:1.4;font-weight:600;padding:0;background:none;border:none}
+.samples [hidden]{display:none}
+.samples :is(button,a):hover{text-decoration:underline}
+#brands{padding-top:60px}
+.brand-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:25px}
+.brand-links>div{border-top:1px solid #d1d3da;padding-top:20px}
+.brand-links h4,.personal h3{font-size:19px;letter-spacing:-.025em;margin:0 0 15px}
+.btn.social{min-height:45px;font-size:14px;padding:10px 16px;gap:7px}
+.personal{margin:46px auto 0;padding-top:32px;border-top:1px solid #fff2;max-width:580px}
+.personal .networks{justify-content:center}
+.personal .social{padding:12px 23px;text-align:left;gap:10px}
+.personal small{display:block;color:#dedee3;font-size:12px}
+#gallery{border:none;border-radius:22px;background:#18191d;color:white;width:min(960px,95vw);padding:0}
+#gallery::backdrop{background:#000b;backdrop-filter:blur(8px)}
+body:has(#gallery[open]){overflow:hidden}
+.viewer{display:grid;gap:12px;padding:16px}
+.toolbar{flex-wrap:nowrap;justify-content:space-between}
+.toolbar strong{overflow-wrap:anywhere;line-height:1.3}
+.toolbar .close{flex:none}
+.media>*{display:block;width:100%;height:64vh;height:62dvh;object-fit:contain;background:black;border-radius:12px}
+.viewer .controls{justify-content:center}
+@media(max-width:960px){.brand-links{grid-template-columns:1fr}.brand-links>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.brand-links h4{margin:0}}
+@media(max-width:740px){
+  .highlights{height:525px;--pad:20px}
+  .scene img+img,.feature:first-child .scene img+img{width:100%;height:65%;object-fit:contain}
+  .feature:first-child .scene img+img{object-fit:cover;object-position:50% center}
+  .highlights:after{background:linear-gradient(0deg,#0a0b11fa 0%,#0a0b11e0 33%,transparent 52%,transparent 88%,#0007)}
+  .legend{top:auto;transform:none;width:calc(100% - 2 * var(--pad));bottom:90px}
+  .legend span{font-size:15px;margin-bottom:6px}.legend h3{font-size:clamp(26px,7.2vw,34px);line-height:1.06}
+  .feature-ui .eyebrow{font-size:10px;text-shadow:0 1px 5px #000}
+  .feature-ui .position{position:absolute;top:var(--pad);right:var(--pad);margin:0;font-size:11px;text-shadow:0 1px 4px black}
+  .feature-ui .origin{padding:8px 13px;font-size:13px}
+  .feature-ui .controls{gap:6px}
+  .personal .networks{flex-direction:column}.personal .social{width:190px;justify-content:start;padding-left:34px}
+  #brands{padding-top:36px}.brand-links>div{display:block}.brand-links h4{margin-bottom:12px}.btn.social:not(.outline){padding-inline:13px}
+}
+@media(max-width:380px){.highlights{--pad:12px}.feature-ui .origin{padding:8px;font-size:12px}.feature-ui .controls{gap:3px}.btn.social:not(.outline){padding-inline:9px}}
+.highlights{overflow:clip}
+.scene{overflow:hidden}
+@media(min-width:741px){.feature:first-child .scene img+img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}}
+@media(max-width:740px){.highlights:after{background:linear-gradient(0deg,#0a0b11 0%,#0a0b11ee 36%,transparent 53%,transparent 86%,#000a)}}
 </style></head>
 <body>
 <nav class="nav" aria-label="Main navigation">
@@ -312,18 +380,42 @@
 </div></section>
 <section class="section bg" id="work"><div class="wrap"><div class="section-header"><div>
 <p class="eyebrow" data-ms="Portfolio kreatif & kandungan">Creative & content portfolio</p><h2 data-ms="Dari idea kepada hasil.">From idea to execution.</h2></div>
-<p class="intro" data-ms="Bidang kerja kreatif yang akan dipaparkan bersama bahan projek sebenar.">Selected creative disciplines. Original project samples will be added to this collection.</p></div><div class="work-grid">
-<article class="work"><div class="work-art art-event" aria-hidden="true"><div class="symbol"></div></div><div class="work-copy">
+<p class="intro" data-ms="Saya merakam detik pertandingan, mereka bentuk bahan kempen dan menghasilkan video pendek untuk komuniti sukan dan kecergasan.">I capture match days, design campaign artwork and make short videos for sports and fitness communities.</p></div>
+<div class="highlights" role="region" aria-labelledby="highlight-name">
+<div class="feature current" data-url="https://www.instagram.com/uptownsportsbangi/p/DeqTMYtGSVe/">
+    <div class="scene" aria-hidden="true"><img loading="lazy" src="highlight-leagues.jpg" alt=""><img loading="lazy" src="highlight-leagues.jpg" alt=""></div>
+    <div class="legend" ><span>Uptown Sports</span><h3 data-ms="Penyampaian hadiah liga Bangi">Bangi league awards</h3></div></div>
+<div class="feature " data-url="https://www.instagram.com/bullfitness.official/reel/DhGBFWsSEXb/">
+    <div class="scene" aria-hidden="true"><img loading="lazy" src="highlight-happy.jpg" alt=""><img loading="lazy" src="highlight-happy.jpg" alt=""></div>
+    <div class="legend" hidden><span>Bull Fitness</span><h3 data-ms="Tempat kegemaran saya">My happy place</h3></div></div>
+<div class="feature " data-url="https://www.instagram.com/sportsasia.my/p/DdV7FjmoOkY/">
+    <div class="scene" aria-hidden="true"><img loading="lazy" src="highlight-malaysia.jpg" alt=""><img loading="lazy" src="highlight-malaysia.jpg" alt=""></div>
+    <div class="legend" hidden><span>SportsAsia</span><h3 data-ms="Hari Malaysia">Malaysia Day</h3></div></div>
+<div class="feature " data-url="https://www.instagram.com/uptownsportsbangi/reel/DhHVvfOMHI8/">
+    <div class="scene" aria-hidden="true"><img loading="lazy" src="highlight-badminton.jpg" alt=""><img loading="lazy" src="highlight-badminton.jpg" alt=""></div>
+    <div class="legend" hidden><span>Uptown Sports</span><h3 data-ms="Kejohanan Bank Muamalat">Bank Muamalat Championship</h3></div></div>
+<div class="feature " data-url="https://www.instagram.com/bullfitness.official/reel/DhA5Ic3yEsP/">
+    <div class="scene" aria-hidden="true"><img loading="lazy" src="highlight-trainer.jpg" alt=""><img loading="lazy" src="highlight-trainer.jpg" alt=""></div>
+    <div class="legend" hidden><span>Bull Fitness</span><h3 data-ms="Percaya pada jurulatih anda">Trust your trainer</h3></div></div>
+<div class="feature " data-url="https://www.instagram.com/uptownsportsbangi/p/DegtyGEsADd/">
+    <div class="scene" aria-hidden="true"><img loading="lazy" src="highlight-netball.jpg" alt=""><img loading="lazy" src="highlight-netball.jpg" alt=""></div>
+    <div class="legend" hidden><span>Uptown Sports</span><h3 data-ms="Siaran langsung Liga Bola Jaring Bangi">Bangi Netball League live</h3></div></div>
+
+<div class="feature-ui"><div class="eyebrow" id="highlight-name" data-ms="Sorotan Instagram">Instagram highlights</div>
+<div class="controls"><button class="btn round back" type="button"><span class="sr" data-ms="Sebelumnya">Previous</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn round playback" type="button"><span class="sr" data-ms="Jeda">Pause</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14M16 5v14"/></svg></button><button class="btn round forward" type="button"><span class="sr" data-ms="Seterusnya">Next</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><span class="position">01 / 06</span></div>
+<a class="btn origin" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/uptownsportsbangi/p/DeqTMYtGSVe/"><span data-ms="Lihat siaran">View post</span> ↗</a></div></div>
+<div class="work-grid">
+<article class="work"><div class="work-art" data-cover="photo"><img alt="" loading="lazy" src="highlight-leagues.jpg"></div><div class="work-copy">
 <h3 data-ms="Fotografi acara">Event photography</h3>
-<p data-ms="Penceritaan acara, pertandingan dan komuniti sukan.">Event storytelling, competitions and active sports communities.</p><span class="status" data-ms="Sampel foto belum dimuat naik">Photo samples not yet uploaded</span></div></article>
-<article class="work"><div class="work-art art-design" aria-hidden="true"><div class="symbol"></div></div><div class="work-copy">
+<p data-ms="Penceritaan acara, pertandingan dan komuniti sukan.">Event storytelling, competitions and active sports communities.</p><div class="samples" data-kind="photo"><a href="https://www.instagram.com/uptownsportsbangi/p/DeqTMYtGSVe/" target="_blank" rel="noopener noreferrer"><span data-ms="Lihat siaran">View post</span> · Uptown Sports ↗</a><button hidden type="button"><span data-ms="Buka galeri">Open gallery</span> <span class="total"></span> →</button></div></div></article>
+<article class="work"><div class="work-art" data-cover="design"><img alt="" loading="lazy" src="highlight-netball.jpg"></div><div class="work-copy">
 <h3 data-ms="Reka bentuk grafik">Graphic design</h3>
-<p data-ms="Bahan kempen, poster promosi dan komunikasi jenama.">Campaign materials, promotional posters and brand communication.</p><span class="status" data-ms="Sampel reka bentuk belum dimuat naik">Design samples not yet uploaded</span></div></article>
-<article class="work"><div class="work-art art-video" aria-hidden="true"><div class="symbol"></div></div><div class="work-copy">
+<p data-ms="Bahan kempen, poster promosi dan komunikasi jenama.">Campaign materials, promotional posters and brand communication.</p><div class="samples" data-kind="design"><a href="https://www.instagram.com/uptownsportsbangi/p/DegtyGEsADd/" target="_blank" rel="noopener noreferrer"><span data-ms="Lihat siaran">View post</span> · Uptown Sports ↗</a><button hidden type="button"><span data-ms="Buka galeri">Open gallery</span> <span class="total"></span> →</button></div></div></article>
+<article class="work"><div class="work-art" data-cover="video"><img alt="" loading="lazy" src="highlight-happy.jpg"></div><div class="work-copy">
 <h3 data-ms="Video & kandungan">Video & content</h3>
-<p data-ms="Kandungan media sosial, sorotan acara dan video bentuk pendek.">Social-first content, event highlights and short-form video.</p><span class="status" data-ms="Sampel video belum dimuat naik">Video samples not yet uploaded</span></div></article>
+<p data-ms="Kandungan media sosial, sorotan acara dan video bentuk pendek.">Social-first content, event highlights and short-form video.</p><div class="samples" data-kind="video"><a href="https://www.instagram.com/bullfitness.official/reel/DhGBFWsSEXb/" target="_blank" rel="noopener noreferrer"><span data-ms="Tonton Reel">Watch reel</span> · Bull Fitness ↗</a><button hidden type="button"><span data-ms="Buka galeri">Open gallery</span> <span class="total"></span> →</button></div></div></article>
 </div>
-<p class="small-note" data-ms="Ilustrasi kategori di atas bukan contoh projek sebenar.">The category illustrations above are not actual project samples.</p></div></section>
+<div id="brands"><h3 data-ms="Jenama yang bekerjasama dengan saya">Brands I work with</h3><div class="brand-links"><div><h4>Uptown Sports</h4><div class="networks"><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/uptownsportsbangi/" aria-label="Instagram @uptownsportsbangi"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.7" r="1.2"/></svg><span>Instagram</span></a><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@uptownsports" aria-label="TikTok @uptownsports"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 2h3.4c.3 3 2.3 5 5.2 5.3v3.5a9 9 0 0 1-5.2-1.7v7a6.7 6.7 0 1 1-7-7v3.6a3.1 3.1 0 1 0 3.6 3.1Z"/></svg><span>TikTok</span></a></div></div><div><h4>Bull Fitness</h4><div class="networks"><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/bullfitness.official/" aria-label="Instagram @bullfitness.official"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.7" r="1.2"/></svg><span>Instagram</span></a><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@bullfitnessofficial" aria-label="TikTok @bullfitnessofficial"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 2h3.4c.3 3 2.3 5 5.2 5.3v3.5a9 9 0 0 1-5.2-1.7v7a6.7 6.7 0 1 1-7-7v3.6a3.1 3.1 0 1 0 3.6 3.1Z"/></svg><span>TikTok</span></a></div></div><div><h4>SportsAsia</h4><div class="networks"><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/sportsasia.my/" aria-label="Instagram @sportsasia.my"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.7" r="1.2"/></svg><span>Instagram</span></a></div></div></div></div></div></section>
 <section class="section wrap" id="skills"><div class="section-header"><div>
 <p class="eyebrow" data-ms="Kemahiran & alatan">Skills & tools</p><h2 data-ms="Strategi. Kreativiti. Teknologi.">Strategy. Creativity. Technology.</h2></div>
 <p class="intro" data-ms="Gabungan kemahiran pemasaran, komersial dan operasi praktikal.">A practical combination of marketing, commercial and operational capabilities.</p></div><div class="skills-grid">
@@ -344,8 +436,8 @@
 <h3 data-ms="Sijil profesional & latihan">Certifications & training</h3><ul><li data-ms="Jurulatih Gim Bertauliah — Tahap 1">Certified Gym Instructor — Level 1</li><li data-ms="Jurulatih Peribadi Bertauliah — Tahap 2">Certified Personal Trainer — Level 2</li><li>Meta Blueprint — Digital Marketing & Advertising Training (2018)</li><li>7-Figure Marketing Plan — Firdaus Mustazar</li><li>Team Marketing Management Strategy — Vennea University</li></ul></div></div></div></section>
 <section class="contact" id="contact"><div class="wrap">
 <p class="eyebrow" data-ms="Hubungi saya">Get in touch</p><h2 data-ms="Mari bina sesuatu yang bermakna.">Let's build something meaningful.</h2>
-<p data-ms="Terbuka kepada peluang kerjaya, projek pemasaran dan kolaborasi kreatif.">Open to career opportunities, marketing projects and creative collaborations.</p><div class="actions"><a class="btn" href="https://wa.me/60182069161" target="_blank" rel="noopener" data-ms="Mesej saya di WhatsApp">Message me on WhatsApp</a><a class="btn outline" href="Nazmi-Yusof-Resume.pdf" download="Nazmi-Yusof-Resume.pdf" data-ms="Muat turun resume">Download résumé</a></div></div></section>
-</main><footer class="footer"><div class="wrap"><span>© 2026 Muhammad Nazmi Yusof</span><a href="#top" data-ms="Kembali ke atas">Back to top</a></div></footer>
+<p data-ms="Terbuka kepada peluang kerjaya, projek pemasaran dan kolaborasi kreatif.">Open to career opportunities, marketing projects and creative collaborations.</p><div class="actions"><a class="btn" href="https://wa.me/60182069161" target="_blank" rel="noopener" data-ms="Mesej saya di WhatsApp">Message me on WhatsApp</a><a class="btn outline" href="Nazmi-Yusof-Resume.pdf" download="Nazmi-Yusof-Resume.pdf" data-ms="Muat turun resume">Download résumé</a></div><div class="personal"><h3 data-ms="Akaun peribadi saya">Personal accounts</h3><div class="networks"><a class="btn social outline" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/encik.nazmi/" aria-label="Instagram @encik.nazmi"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.7" r="1.2"/></svg><span>Instagram<small>@encik.nazmi</small></span></a><a class="btn social outline" target="_blank" rel="noopener noreferrer" href="https://www.threads.com/@encik.nazmi" aria-label="Threads @encik.nazmi"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M20.6 8C19.5 3.8 16.4 2 12.2 2 6 2 3.3 6 3.3 12S6 22 12.2 22c5 0 8.1-2.4 8.1-6.1 0-3.3-3.3-5-7.4-5-3.2 0-4.9 1.3-4.9 3.3s1.5 2.9 3.4 2.9c3.5 0 4.3-2.4 4.3-5.3 0-3.6-1.3-5.1-3.9-5.1-1.6 0-2.8.6-3.6 1.8"/></svg><span>Threads<small>@encik.nazmi</small></span></a><a class="btn social outline" target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@encik.nami" aria-label="TikTok @encik.nami"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 2h3.4c.3 3 2.3 5 5.2 5.3v3.5a9 9 0 0 1-5.2-1.7v7a6.7 6.7 0 1 1-7-7v3.6a3.1 3.1 0 1 0 3.6 3.1Z"/></svg><span>TikTok<small>@encik.nami</small></span></a></div></div></div></section>
+</main><footer class="footer"><div class="wrap"><span>© 2026 Muhammad Nazmi Yusof</span><a href="#top" data-ms="Kembali ke atas">Back to top</a></div></footer><dialog id="gallery" aria-labelledby="caption"><div class="viewer"><div class="toolbar"><strong id="caption"></strong><button class="btn round close" type="button"><span class="sr" data-ms="Tutup">Close</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div><div class="media"></div><div class="controls"><button class="btn round back" type="button"><span class="sr" data-ms="Sebelumnya">Previous</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="position" aria-live="polite"></span><button class="btn round forward" type="button"><span class="sr" data-ms="Seterusnya">Next</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></dialog>
 <script>
 const translated=[...document.querySelectorAll('[data-ms]')];translated.forEach(el=>el.dataset.en=el.textContent);const buttons={en:document.getElementById('en'),ms:document.getElementById('ms')};function setLang(lang){translated.forEach(el=>el.textContent=el.dataset[lang]);document.documentElement.lang=lang;
 document.querySelector('nav').setAttribute('aria-label',lang==='ms'?'Navigasi utama':'Main navigation');
@@ -363,12 +455,114 @@ for(const button of document.querySelectorAll('.btn')){
   button.addEventListener('pointerleave',()=>button.style.removeProperty('--glint'));
 }
 
+// Keep each cover paired with its post, including while the carousel is paused.
+(function(){
+  const box=document.querySelector('.highlights'),slides=[...box.querySelectorAll('.feature')];
+  const toggle=box.querySelector('.playback'),label=toggle.querySelector('span');
+  let index=0,visible=false,playing=!reduced.matches,timer;
+  function show(step){
+    index=(index+step+slides.length)%slides.length;
+    slides.forEach((item,i)=>{
+      item.classList.toggle('current',i===index);
+      item.querySelector('.legend').hidden=i!==index;
+    });
+    box.querySelector('.origin').href=slides[index].dataset.url;
+    box.querySelector('.position').textContent=[index+1,slides.length].map(n=>String(n).padStart(2,'0')).join(' / ');
+  }
+  function schedule(){
+    clearInterval(timer);
+    if(playing && visible && !document.hidden && !document.querySelector('#gallery').open)timer=setInterval(()=>show(1),5200);
+  }
+  function play(on){
+    playing=on;
+    label.dataset.en=on?'Pause':'Play';
+    label.dataset.ms=on?'Jeda':'Main';
+    label.textContent=label.dataset[document.documentElement.lang]||label.dataset.en;
+    toggle.querySelector('path').setAttribute('d',on?'M8 5v14M16 5v14':'M7 5l11 7-11 7Z');
+    schedule();
+  }
+  toggle.onclick=()=>play(!playing);
+  box.querySelector('.back').onclick=()=>{play(false);show(-1)};
+  box.querySelector('.forward').onclick=()=>{play(false);show(1)};
+  box.querySelector('.origin').onmouseenter=()=>play(false);
+  box.onfocusin=e=>{if(e.target!==toggle || e.target.matches(':focus-visible'))play(false)};
+  document.addEventListener('visibilitychange',schedule);
+  document.querySelector('#gallery').addEventListener('close',schedule);
+  if(reduced.addEventListener)reduced.addEventListener('change',()=>play(!reduced.matches));
+  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(box);
+  else visible=true;
+  play(playing);
+})();
+
+// Pages creates gallery.json from the published files. Local previews can supply an array of paths.
+(async function(){
+  const dialog=document.getElementById('gallery'),media=dialog.querySelector('.media');
+  const items={photo:[],design:[],video:[]};
+  let paths;
+  try{
+    paths=await (await fetch('./gallery.json',{cache:'no-cache'})).json();
+    if(!Array.isArray(paths))throw Error();
+  }catch{
+    if(location.hostname!=='muhdnazmiyusof-brand.github.io')return;
+    try{
+      const files=await (await fetch('https://api.github.com/repos/muhdnazmiyusof-brand/muhdnazmiyusof-brand.github.io/contents/')).json();
+      paths=files.filter(f=>f.type==='file').map(f=>f.name);
+    }catch{return}
+  }
+  for(const path of paths){
+    const m=/^\/?(photo|design|video)-(\d+)-([^/]+)\.(jpg|jpeg|png|webp|mp4)$/i.exec(path);
+    if(!m)continue;
+    const kind=m[1].toLowerCase();
+    if((kind==='video')!==(m[4].toLowerCase()==='mp4'))continue;
+    items[kind].push({src:'./'+encodeURIComponent(path.replace(/^\//,'')),rank:Number(m[2]),title:m[3].replace(/[-_]+/g,' ')});
+  }
+  let list=[],n=0;
+  function makeMedia(item,video,cover=false){
+    const node=document.createElement(video?'video':'img');
+    if(video){node.controls=!cover;node.playsInline=true;node.preload='metadata';node.muted=cover}
+    else{node.alt=cover?'':item.title;node.loading=cover?'lazy':'eager'}
+    node.src=item.src+(video?'#t=0.01':'');
+    return node;
+  }
+  function render(delta){
+    n=(n+delta+list.length)%list.length;
+    dialog.querySelector('#caption').textContent=list[n].title;
+    dialog.querySelector('.position').textContent=(n+1)+' / '+list.length;
+    media.replaceChildren(makeMedia(list[n],dialog.dataset.type==='video'));
+    dialog.querySelectorAll('.controls button').forEach(b=>b.disabled=list.length<2);
+  }
+  dialog.querySelector('.close').onclick=()=>dialog.close();
+  dialog.querySelector('.back').onclick=()=>render(-1);
+  dialog.querySelector('.forward').onclick=()=>render(1);
+  dialog.onkeydown=e=>{
+    if(e.target.tagName==='VIDEO')return;
+    if(e.key==='ArrowRight')render(1);
+    if(e.key==='ArrowLeft')render(-1);
+  };
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+  dialog.onclose=()=>media.replaceChildren();
+  for(const row of document.querySelectorAll('.samples')){
+    const kind=row.dataset.kind,group=items[kind];
+    if(!group.length)continue;
+    group.sort((a,b)=>a.rank-b.rank || a.title.localeCompare(b.title));
+    const cover=row.closest('article').querySelector('.work-art');
+    cover.replaceChildren(makeMedia(group[0],kind==='video',true));
+    row.querySelector('a').hidden=true;
+    const open=row.querySelector('button');
+    open.hidden=false;
+    open.querySelector('.total').textContent='('+group.length+')';
+    open.onclick=()=>{list=group;n=0;dialog.dataset.type=kind;render(0);dialog.showModal()};
+    cover.style.cursor='pointer';
+    cover.onclick=()=>open.click();
+  }
+})();
+
 // Fade related content together, in either scroll direction. The navigation stays visible.
 function initPortfolioMotion(){
   const nav=document.querySelector('.nav');
   const groups=[...document.querySelectorAll(
     '.hero-copy > *, .portrait, .metric, #about > .eyebrow, .about-grid h2, .statement, '+
-    '.detail > p, .tag, .section-header > *, .case, .job, .work, .small-note, '+
+    '.detail > p, .tag, .section-header > *, .case, .job, .work, .highlights, #brands > h3, .brand-links > div, '+
     '.skill-group, .summary-link, .cert-box, .contact .wrap > *, .footer .wrap'
   )].map(el=>({el,opacity:1}));
   const format=new Intl.NumberFormat('en-US');
