@@ -168,6 +168,14 @@
 @media(max-width:390px){.hero .btn{padding-inline:13px;font-size:.86rem}.hero .actions{gap:8px}.stage{padding-inline:14px}.brand{font-size:.96rem}.nav-inner{padding-inline:12px}.lang button{min-width:33px}.hero .btn{gap:5px}}
 @media(max-width:350px){.hero .btn{padding-inline:10px;font-size:.82rem}.monogram{display:none}}
 @media(prefers-reduced-motion:reduce){.btn:hover,.btn:active,.menu:active{transform:none}}
+.lang{display:flex;align-items:center;justify-content:center}
+.lang button{display:block;appearance:none;-webkit-appearance:none;border:0;border-radius:999px;background:transparent;padding:5px 10px;line-height:1.35;font-weight:600}
+.lang button.active{background:linear-gradient(145deg,#fff,#ffffffaf);box-shadow:var(--rim)}
+.hero h1{letter-spacing:-.042em;word-spacing:.035em;font-weight:680;font-size:clamp(4rem,7.45vw,6.4rem)}
+.metric strong,.case .num,.contact h2{letter-spacing:-.045em}
+.role{letter-spacing:-.033em}
+@media(max-width:1000px){.hero h1{font-size:7.55vw}}
+@media(max-width:740px){.hero h1{font-size:clamp(2.7rem,13.7vw,5.1rem)}.lang button{padding-inline:6px}}
 </style></head>
 <body>
 <nav class="nav" aria-label="Main navigation">
