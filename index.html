@@ -88,7 +88,7 @@
 .contact p{color:#b7b7be;font-size:19px;max-width:650px;margin:auto}
 .footer{background:#111215;color:#9696a0;border-top:1px solid #ffffff18;padding:26px 0;font-size:13px}
 .footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.fade{animation:rise .6s ease both}@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}@media(max-width:850px){.links{display:none;position:absolute;left:0;right:0;top:67px;background:white;flex-direction:column;padding:20px;box-shadow:0 14px 22px #0001;align-items:flex-start;gap:17px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}@media(max-width:850px){.links{display:none;position:absolute;left:0;right:0;top:67px;background:white;flex-direction:column;padding:20px;box-shadow:0 14px 22px #0001;align-items:flex-start;gap:17px}
 .links.open{display:flex}
 .menu{display:block;padding:3px 8px}
 .nav-inner{gap:10px}
@@ -211,6 +211,18 @@
   .focus-list{gap:7px}
   .tag{max-width:100%;line-height:1.35;padding:7px 11px}
 }
+/* Focusing a hero button must not scroll the portrait inside its own frame. */
+.hero{overflow:clip}
+/* Static text stays in the layout and accessibility tree during the count. */
+.metric strong,.case .num{position:relative;font-variant-numeric:tabular-nums}
+.count-frame{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  .scroll-fade{opacity:var(--visibility,1);transition:opacity .24s cubic-bezier(.2,.65,.35,1)}
+  .scroll-fade.leaving{transition-duration:.075s}
+  .scroll-fade:focus-visible,.scroll-fade:has(:focus-visible){opacity:1;transition:none}
+  .counting .count-final{opacity:0}
+  .counting .count-frame{display:block;position:absolute;inset:0;pointer-events:none;user-select:none}
+}
 </style></head>
 <body>
 <nav class="nav" aria-label="Main navigation">
@@ -232,7 +244,7 @@
 <main id="top">
 <header class="hero">
 <div class="wrap stage">
-<div class="hero-copy fade">
+<div class="hero-copy">
 <h1>Nazmi Yusof</h1>
 <p class="role" data-ms="Profesional Pemasaran &amp; AI">Marketing &amp; AI Professional</p>
 <p class="lead" data-ms="Saya membantu jenama menarik pelanggan melalui kempen digital, membina komuniti sukan dan menguji cara AI boleh membantu pasukan pemasaran.">I help brands attract customers through digital campaigns and sports events. I’m also testing how AI can support campaign planning.</p>
@@ -350,4 +362,118 @@ for(const button of document.querySelectorAll('.btn')){
   });
   button.addEventListener('pointerleave',()=>button.style.removeProperty('--glint'));
 }
+
+// Fade related content together, in either scroll direction. The navigation stays visible.
+function initPortfolioMotion(){
+  const nav=document.querySelector('.nav');
+  const groups=[...document.querySelectorAll(
+    '.hero-copy > *, .portrait, .metric, #about > .eyebrow, .about-grid h2, .statement, '+
+    '.detail > p, .tag, .section-header > *, .case, .job, .work, .small-note, '+
+    '.skill-group, .summary-link, .cert-box, .contact .wrap > *, .footer .wrap'
+  )].map(el=>({el,opacity:1}));
+  const format=new Intl.NumberFormat('en-US');
+  const counters=[];
+  for(const el of document.querySelectorAll('.metric strong, .case .num')){
+    const match=el.firstChild.textContent.match(/^(RM)?([\d,]+)(\+)?$/);
+    if(!match)continue;
+    const target=Number(match[2].replace(/,/g,''));
+    const final=document.createElement('span');
+    final.className='count-final';
+    final.append(...el.childNodes);
+    const frame=final.cloneNode(true);
+    frame.className='count-frame';
+    frame.setAttribute('aria-hidden','true');
+    el.append(final,frame);
+    counters.push({el,target,prefix:match[1]||'',suffix:match[3]||'',digits:frame.firstChild,start:null});
+  }
+  const running=new Set();
+  let layoutFrame=0,countFrame=0,first=true;
+  function tick(now){
+    for(const counter of running){
+      const {el,start,target,prefix,suffix,digits}=counter;
+      const t=Math.max(0,(now-start)/1100);
+      if(t>=1){
+        el.classList.remove('counting');
+        running.delete(counter);
+        continue;
+      }
+      const value=Math.floor(target*(1-(1-t)**3));
+      const text=prefix+format.format(value)+suffix;
+      if(digits.data!==text)digits.data=text;
+    }
+    countFrame=running.size?requestAnimationFrame(tick):0;
+  }
+  function update(now){
+    layoutFrame=0;
+    if(reduced.matches)return;
+    // Batch all geometry reads before writes. Allow the footer to fully appear at the bottom.
+    const top=nav.getBoundingClientRect().bottom;
+    const bottom=window.innerHeight;
+    const remaining=Math.max(0,document.documentElement.scrollHeight-window.scrollY-bottom);
+    const edge=Math.min(155,(bottom-top)*.19);
+    const boxes=groups.map(item=>item.el.getBoundingClientRect());
+    const figures=counters.map(item=>item.el.getBoundingClientRect());
+    groups.forEach((item,i)=>{
+      const {el,opacity}=item,box=boxes[i];
+      const band=Math.min(edge,Math.max(54,box.height*.8));
+      const enter=(bottom-box.top)/Math.max(1,Math.min(band,remaining));
+      const exit=(box.bottom-top)/Math.max(1,Math.min(band,box.height));
+      const x=Math.max(0,Math.min(1,enter,exit));
+      const level=Math.round(x*x*(3-2*x)*1000)/1000;
+      if(first){
+        el.classList.add('scroll-fade');
+        if(level>0 && el.animate)el.animate([{opacity:0},{opacity:level}],{duration:540,easing:'ease-out'});
+      }
+      if(level===opacity)return;
+      el.classList.toggle('leaving',level<opacity);
+      el.style.setProperty('--visibility',level);
+      item.opacity=level;
+    });
+    first=false;
+    counters.forEach((counter,i)=>{
+      const box=figures[i];
+      const visible=Math.min(bottom,box.bottom)-Math.max(top,box.top);
+      if(visible<=0){
+        if(counter.start===null)return;
+        running.delete(counter);
+        counter.start=null;
+        counter.el.classList.remove('counting');
+      }else if(counter.start===null && visible>=Math.min(8,box.height)){
+        counter.start=now;
+        counter.digits.data=counter.prefix+'0'+counter.suffix;
+        counter.el.classList.add('counting');
+        running.add(counter);
+      }
+    });
+    if(running.size && !countFrame)countFrame=requestAnimationFrame(tick);
+  }
+  function schedule(){
+    if(!reduced.matches && !layoutFrame)layoutFrame=requestAnimationFrame(update);
+  }
+  function preferenceChanged(){
+    if(!reduced.matches){schedule();return}
+    cancelAnimationFrame(layoutFrame);
+    cancelAnimationFrame(countFrame);
+    layoutFrame=countFrame=0;
+    running.clear();
+    for(const {el} of groups)el.getAnimations?.().forEach(animation=>animation.cancel());
+    for(const counter of counters){
+      counter.start=null;
+      counter.el.classList.remove('counting');
+    }
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  window.addEventListener('pageshow',schedule);
+  document.addEventListener('toggle',schedule,true);
+  document.querySelector('.lang').addEventListener('click',schedule);
+  if(window.ResizeObserver){
+    const observer=new ResizeObserver(schedule);
+    observer.observe(document.body);
+    observer.observe(nav);
+  }
+  reduced.addEventListener('change',preferenceChanged);
+  schedule();
+}
+if(window.requestAnimationFrame && reduced.addEventListener)initPortfolioMotion();
 </script></body></html>
