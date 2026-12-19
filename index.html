@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Muhammad Nazmi Yusof — marketing, business growth, creative execution and AI-enabled marketing exploration. Portfolio and career experience.">
+<title>Nazmi Yusof — Marketing, Growth & AI</title>
+<style>
+:root{--ink:#141416;--soft:#68686c;--paper:#fff;--pale:#f4f4f5;--line:#e5e5e7;--accent:#1661d5;--max:1190px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:2px solid #377fea;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.02;letter-spacing:-.045em}h2{font-size:clamp(36px,5vw,66px);font-weight:690}h3{font-size:clamp(25px,3vw,38px);font-weight:650}
+.wrap{max-width:var(--max);padding:0 34px;margin:auto}
+.muted{color:var(--soft)}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:700;color:#6e6e73;margin-bottom:16px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.nav-inner{height:67px;max-width:var(--max);margin:auto;padding:0 34px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.06em;white-space:nowrap;display:flex;align-items:center;gap:11px}
+.monogram{height:30px;width:30px;background:#17171a;color:white;border-radius:9px;display:grid;place-items:center;letter-spacing:-.1em;font-size:13px}
+.links{display:flex;gap:27px;font-size:13px;font-weight:520;color:#56565a;align-items:center}
+.links a:hover{color:#000}
+.menu{display:none}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:35px 0 30px;border-bottom:1px solid var(--line);gap:20px}
+.metric{padding:8px 10px;text-align:center}
+.metric strong{display:block;font-size:clamp(34px,4.4vw,65px);font-weight:730;letter-spacing:-.075em;line-height:1.08}
+.metric small{color:#737379;font-size:14px;line-height:1.3;display:block;margin-top:8px;max-width:190px;margin-left:auto;margin-right:auto}
+.section{padding:110px 0}
+.section-header{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:44px}
+.section-header .intro{max-width:370px;color:#68686c;font-size:18px;line-height:1.5}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:55px;align-items:start}
+.about-grid .statement{font-size:clamp(25px,3.4vw,43px);line-height:1.25;letter-spacing:-.035em;font-weight:550}
+.about-grid .detail{font-size:18px;color:#68686d;line-height:1.7}
+.about-grid .detail p+p{margin-top:18px}
+.focus-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tag{display:inline-flex;background:#f1f1f3;border:1px solid #e8e8eb;padding:7px 13px;border-radius:50px;font-size:13px;font-weight:550}
+.bg{background:#f4f4f5}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.case{min-height:340px;border-radius:25px;overflow:hidden;padding:36px 34px;background:white;display:flex;flex-direction:column;justify-content:space-between;position:relative}
+.case.dark{background:#141518;color:white}
+.case .meta{font-size:13px;font-weight:650;color:#76767a;margin-bottom:22px}
+.case.dark .meta{color:#a6a8b2}
+.case .num{font-size:clamp(53px,8vw,101px);font-weight:740;line-height:.95;letter-spacing:-.09em;margin-bottom:18px}
+.case .num small{font-size:.46em;letter-spacing:-.05em}
+.case h3{font-size:27px;letter-spacing:-.035em}
+.case p{color:#69696e;font-size:16px;margin-top:12px}
+.case.dark p{color:#b5b5bf}
+.mini-line{height:7px;border-radius:20px;background:#ebebee;margin:20px 0 8px;overflow:hidden}
+.mini-line i{display:block;height:100%;border-radius:20px;background:#18181a}
+.case.dark .mini-line{background:#ffffff20}
+.case.dark .mini-line i{background:#fff}
+.case-details{border-top:1px solid #ddd;margin-top:22px;padding-top:17px}
+.case.dark .case-details{border-color:#ffffff21}
+.case-details summary{font-size:14px;font-weight:650;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.case-details summary:after{content:'+';font-size:20px;line-height:1}
+.case-details[open] summary:after{content:'−'}
+.case-details p{font-size:14px}
+.career-list{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:28px 0;border-bottom:1px solid var(--line)}
+.job time{color:#69696e;font-size:14px;font-weight:600}
+.job h3{font-size:24px;letter-spacing:-.033em;line-height:1.2}
+.job p{color:#69696e;margin-top:9px;max-width:740px;font-size:16px}
+.job .org{font-size:15px;font-weight:650;color:#242427;margin-top:5px}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work{background:white;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.work-art{height:220px;background:#e4e5e8;display:grid;place-items:center;position:relative;overflow:hidden;color:#fcfcfc}
+.art-event{background:linear-gradient(130deg,#191b20,#383b45)}
+.art-design{background:#e6e7e9;color:#1b1b1e}
+.art-video{background:linear-gradient(135deg,#61646c,#272a32)}
+.art-event .symbol{border:2px solid #ffffff90;width:115px;height:115px;border-radius:50%;position:relative}
+.art-event .symbol:before,.art-event .symbol:after{content:"";position:absolute;border:1px solid #ffffff70;border-radius:50%;inset:-20px}
+.art-event .symbol:after{inset:18px}
+.art-design .symbol{width:105px;height:115px;position:relative;background:#1d1d20;transform:rotate(-12deg);border-radius:4px;box-shadow:18px 14px 0 #ffffff,34px 26px 0 #a8aab2}
+.art-video .symbol{width:120px;height:120px;background:#ffffff18;border:1px solid #ffffff70;border-radius:50%;display:grid;place-items:center}
+.art-video .symbol:after{content:"";border-left:24px solid white;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px}
+.work-copy{padding:24px}
+.work-copy h3{font-size:24px}
+.work-copy p{font-size:15px;color:#717177;margin-top:10px}
+.work-copy .status{font-size:12px;color:#77777d;margin-top:18px;display:inline-block}
+.small-note{margin-top:22px;color:#77777c;font-size:14px}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill-group{border:1px solid #e4e4e6;border-radius:20px;padding:27px}
+.skill-group h3{font-size:23px;letter-spacing:-.025em;margin-bottom:16px}
+.skill-group p{font-size:15px;color:#66666b;line-height:1.75}
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cert-box{background:#fff;padding:27px;border-radius:20px}
+.cert-box h3{font-size:24px}
+.cert-box ul{padding-left:18px;margin-bottom:0;color:#66666b;font-size:16px}
+.cert-box li{margin:9px 0}
+.contact{background:#111215;color:#fff;text-align:center;padding:100px 0}
+.contact .eyebrow{color:#9e9ea6}
+.contact h2{font-size:clamp(42px,7vw,90px);max-width:900px;margin:0 auto 22px;letter-spacing:-.065em}
+.contact p{color:#b7b7be;font-size:19px;max-width:650px;margin:auto}
+.footer{background:#111215;color:#9696a0;border-top:1px solid #ffffff18;padding:26px 0;font-size:13px}
+.footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fade{animation:rise .6s ease both}@keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}@media(max-width:850px){.links{display:none;position:absolute;left:0;right:0;top:67px;background:white;flex-direction:column;padding:20px;box-shadow:0 14px 22px #0001;align-items:flex-start;gap:17px}
+.links.open{display:flex}
+.menu{display:block;padding:3px 8px}
+.nav-inner{gap:10px}
+.brand{margin-right:auto}
+.section{padding:75px 0}
+.metrics{grid-template-columns:repeat(2,1fr)}
+.section-header{display:block}
+.section-header .intro{margin-top:18px}
+.about-grid{grid-template-columns:1fr;gap:22px}
+.work-grid{grid-template-columns:1fr 1fr}
+.job{grid-template-columns:150px 1fr}}@media(max-width:570px){.wrap,.nav-inner{padding-left:20px;padding-right:20px}
+.case-grid,.work-grid,.skills-grid,.cert-grid{grid-template-columns:1fr}
+.metrics{gap:10px}
+.metric strong{font-size:43px}
+.metric small{font-size:13px}
+.case{min-height:300px;padding:27px}
+.job{grid-template-columns:1fr;gap:8px}
+.job h3{font-size:22px}
+.section{padding:64px 0}
+.section-header{margin-bottom:27px}
+.work-art{height:180px}
+.contact{padding:74px 0}
+.brand{font-size:17px}
+.nav-inner{height:60px}
+.links{top:60px}
+.lang button{padding:5px 8px}
+.metric{padding:8px 2px}}
+
+:root{--max:1236px;--ink:#16171a;--frost:blur(22px) saturate(150%);--rim:inset 0 1px 1px #fff,inset 0 -1px 2px #ffffff85,inset 1px 0 1px #ffffffe0,inset -1px 0 1px #ffffffb0,0 0 0 1px #424b5a12,0 5px 13px #15264114,0 1px 2px #0c1e3712}
+.nav{background:#fbfcfdc9;-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);border-color:#1219230c}
+.nav-inner{height:76px;gap:28px}
+.brand{font-size:1.25rem;letter-spacing:-.055em;font-weight:680}
+.monogram{background:none;color:#111318;font-size:1.68rem;font-weight:850;letter-spacing:-.12em;width:auto;height:auto;padding-right:4px;transform:skewX(-10deg)}
+.links{font-size:.9rem;gap:clamp(18px,2.6vw,40px);font-weight:500;color:#34353a}
+.links a{padding:10px 0}
+.links a:hover{text-decoration:underline;text-underline-offset:6px}
+.nav-tools{display:flex;align-items:center;gap:16px}
+.lang,.btn,.menu{border-radius:100px;-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--rim);background:linear-gradient(152deg,#fff9,#fff3 58%,#fff7);border:1px solid #ffffffa6;position:relative}
+.lang{padding:3px;gap:0;background:linear-gradient(160deg,#d8dce24f,#e2e5ea8a);box-shadow:inset 0 1px 3px #52627921,0 1px 2px #3548670d}
+.lang button{min-width:42px;min-height:31px;color:#4c535f;font-size:.8125rem;transition:box-shadow .3s,color .3s}
+.lang button.active{background:linear-gradient(#ffffffed,#ffffffab);box-shadow:var(--rim)}
+.btn{isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#13161c;min-height:52px;padding:12px 25px;font-size:.975rem;line-height:1.3;letter-spacing:-.015em;font-weight:560;transition:transform .25s ease,filter .25s ease;white-space:nowrap}
+.btn::before{content:"";position:absolute;pointer-events:none;inset:0;z-index:-1;background:radial-gradient(ellipse 65% 130% at var(--glint,23%) -15%,#fff3 0%,transparent 78%);border-radius:inherit}
+.btn::after{content:"";position:absolute;inset:1px;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff54;pointer-events:none}
+.btn.smoke,.contact .btn.outline{background:linear-gradient(173deg,#484b52e3 0%,#202227f0 51%,#14161bed 73%,#363941ee);color:white;border-color:#151b234d;box-shadow:inset 0 1px 1px #ffffff7a,inset 0 -1px 1px #ffffff45,0 1px 2px #06091a42,0 7px 17px #15203929}
+.nav-tools .btn{font-size:.89rem;min-height:40px;padding:9px 20px}
+.btn:active,.menu:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.lang button:hover{color:#111}}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 70% 95%,#b9c5d4 0%,#d8dee7 29%,transparent 63%),linear-gradient(115deg,#fafbfc 8%,#eef1f5 55%,#c6d0de 110%)}
+.hero::before,.hero::after{content:"";pointer-events:none;position:absolute;z-index:-1;border-radius:50%;transform:rotate(-32deg)}
+.hero::before{width:125%;height:126%;left:9%;bottom:-69%;background:linear-gradient(165deg,#ffffff8c,transparent 28%);box-shadow:inset 0 2px 2px #ffffff9c,0 -12px 55px #ffffff61}
+.hero::after{height:130%;width:125%;left:23%;bottom:-75%;box-shadow:inset 0 2px 3px #ffffffa1,0 -10px 70px #91a7bd35;background:linear-gradient(158deg,#ffffff83 2%,#fff0 39%)}
+.stage{position:relative;display:flex;align-items:center;min-height:clamp(530px,45vw,685px);padding-block:66px}
+.hero-copy{position:relative;z-index:1;width:56%}
+.hero h1{font-size:clamp(4rem,7.9vw,6.9rem);letter-spacing:-.079em;line-height:1.04;font-weight:720;margin-left:-.046em}
+.role{font-size:clamp(1.4rem,2.18vw,2rem);letter-spacing:-.043em;font-weight:550;line-height:1.17;margin-top:15px;color:#444951}
+.lead{font-size:clamp(1.125rem,1.49vw,1.32rem);line-height:1.52;max-width:485px;color:#4e535d;letter-spacing:-.019em;margin-top:23px;text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:15px;margin-top:33px}
+.hero .actions{justify-content:flex-start}
+.portrait{position:absolute;right:2.4%;bottom:0;height:101%;width:auto;max-width:47%;object-fit:contain;object-position:center bottom;display:block;filter:drop-shadow(0 10px 19px #1a23311a)}
+.metrics{padding:44px 0;gap:0;align-items:center}
+.metric{position:relative}
+.metric+.metric:before{content:"";position:absolute;width:1px;height:62%;top:19%;left:0;background:#dbdfe5}
+.metric strong{font-size:clamp(2.15rem,3.8vw,3.9rem);letter-spacing:-.06em;font-weight:650}
+.metric small{font-size:.96rem;max-width:220px;color:#555b63;line-height:1.42}
+.contact{background:radial-gradient(ellipse at 30% 130%,#454a56,transparent 62%),#131418}
+.contact .btn:not(.outline){background:linear-gradient(160deg,#fffffffa,#e4e9f1d9);color:#17181a}
+.contact .btn.outline{border-color:#ffffff3b;background:linear-gradient(155deg,#ffffff31,#ffffff12)}
+.case-details summary:after{border-radius:100%;background:#ffffff35;box-shadow:var(--rim);display:grid;place-items:center;height:30px;width:30px}
+.case.dark .case-details summary:after{box-shadow:inset 0 1px 2px #ffffff6b,0 4px 12px #08080933;background:#ffffff17}
+.case-details summary{align-items:center;min-height:44px}
+.summary-link{font-weight:590;display:inline-block;margin-top:20px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){.nav-inner{gap:15px}.links{gap:16px}.nav-tools{gap:10px}.hero-copy{width:55%}.hero h1{font-size:7.8vw}.lead{max-width:94%}.stage{min-height:485px}.hero .btn{padding:12px 17px;font-size:.9rem}.portrait{right:1%}}
+@media(max-width:900px){.menu{display:grid;place-content:center;width:40px;height:40px;color:#18191c;gap:5px}.menu:before,.menu:after{content:"";width:16px;height:1.6px;background:currentColor;transition:transform .2s}.menu[aria-expanded=true]:before{transform:translateY(3.3px) rotate(45deg)}.menu[aria-expanded=true]:after{transform:translateY(-3.3px) rotate(-45deg)}.nav-inner{height:68px}.brand{margin-right:auto}.links{display:none;position:absolute;inset:68px 0 auto;background:#fbfcfdfc;padding:20px 34px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 12px 30px #13162e14}.links.open{display:flex}.hero .actions{gap:10px}.hero .btn{padding:10px 16px}.stage{min-height:415px;padding-block:48px}.metrics{grid-template-columns:repeat(4,1fr)}.metric small{font-size:.875rem}.portrait{max-width:46%}}
+@media(max-width:740px){.stage{flex-direction:column;text-align:center;padding:51px 20px 0}.hero-copy{width:100%}.hero h1{font-size:clamp(3rem,13.9vw,5.1rem);margin:0}.role{font-size:clamp(1.2rem,5vw,1.5rem);margin-top:10px}.hero .actions{justify-content:center;margin-top:23px;gap:10px}.lead{max-width:435px;margin:16px auto 0;font-size:1.04rem;line-height:1.42}.hero .btn{padding:10px 16px;font-size:.9rem;min-height:46px}.portrait{position:relative;right:auto;max-width:100%;width:min(78vw,335px);height:auto;margin:-2px 0 0 -7%}.hero:before,.hero:after{width:200%;height:73%;bottom:-28%;left:-33%}.hero:after{left:-18%;bottom:-35%}.metrics{grid-template-columns:repeat(2,1fr);padding-block:26px;row-gap:16px}.metric:nth-child(odd):before{display:none}.metric small{padding-inline:6px}.nav-inner{gap:10px;padding-inline:18px}.nav-tools{gap:7px}.brand{gap:7px;font-size:1rem}.monogram{font-size:1.35rem}.lang button{min-width:36px;padding-inline:6px}.nav-tools .btn{display:none}.links{padding:12px 22px}.links a{padding:12px 0}.btn{min-height:48px}.nav-inner{height:64px}.links{top:64px}}
+@media(min-width:741px){.links .mobile-contact{display:none}}
+@media(max-width:390px){.hero .btn{padding-inline:13px;font-size:.86rem}.hero .actions{gap:8px}.stage{padding-inline:14px}.brand{font-size:.96rem}.nav-inner{padding-inline:12px}.lang button{min-width:33px}.hero .btn{gap:5px}}
+@media(max-width:350px){.hero .btn{padding-inline:10px;font-size:.82rem}.monogram{display:none}}
+@media(prefers-reduced-motion:reduce){.btn:hover,.btn:active,.menu:active{transform:none}}
+</style></head>
+<body>
+<nav class="nav" aria-label="Main navigation">
+<div class="nav-inner">
+<a class="brand" href="#top" aria-label="Nazmi Yusof"><span class="monogram" aria-hidden="true">NY</span>Nazmi Yusof</a>
+<div class="links" id="navLinks">
+<a href="#about" data-ms="Tentang saya">About</a>
+<a href="#cases" data-ms="Kajian kes">Case studies</a>
+<a href="#experience" data-ms="Kerjaya">Experience</a>
+<a href="#work" data-ms="Karya">Creative work</a>
+<a href="#skills" data-ms="Kemahiran">Skills</a>
+<a class="mobile-contact" href="#contact" data-ms="Hubungi saya">Contact</a>
+</div>
+<div class="nav-tools">
+<div class="lang" role="group" aria-label="Language / Bahasa"><button id="en" lang="en" class="active" aria-pressed="true" aria-label="English">EN</button><button id="ms" lang="ms" aria-pressed="false" aria-label="Bahasa Melayu">BM</button></div>
+<a class="btn smoke" href="#contact" data-ms="Hubungi saya">Contact me</a>
+<button class="menu" aria-controls="navLinks" aria-label="Menu" aria-expanded="false"></button>
+</div></div></nav>
+<main id="top">
+<header class="hero">
+<div class="wrap stage">
+<div class="hero-copy fade">
+<h1>Nazmi Yusof</h1>
+<p class="role" data-ms="Profesional Pemasaran &amp; AI">Marketing &amp; AI Professional</p>
+<p class="lead" data-ms="Saya membantu jenama menarik pelanggan melalui kempen digital, membina komuniti sukan dan menguji cara AI boleh membantu pasukan pemasaran.">I help brands attract customers through digital campaigns and sports events. I’m also testing how AI can support campaign planning.</p>
+<div class="actions">
+<a class="btn smoke" href="#cases" data-ms="Lihat projek">View my work</a>
+<a class="btn outline" href="Nazmi-Yusof-Resume.pdf" download="Nazmi-Yusof-Resume.pdf" data-ms="Muat turun resume">Download résumé</a>
+</div></div>
+<img class="portrait" src="nazmi-yusof.png" width="1086" height="1448" alt="Muhammad Nazmi Yusof" fetchpriority="high">
+</div>
+</header>
+<div class="wrap"><div class="metrics"><div class="metric"><strong>10+</strong><small data-ms="Tahun pengalaman profesional">Years of professional experience</small></div><div class="metric"><strong>3,000+</strong><small data-ms="Prospek sebulan di PinkLady">Monthly leads at PinkLady</small></div><div class="metric"><strong>4,000+</strong><small data-ms="Peserta aktif bulanan Uptown Sports">Active monthly sports participants</small></div><div class="metric"><strong>80+</strong><small data-ms="Acara sukan disokong setiap tahun">Sports events supported annually</small></div></div></div>
+<section class="section wrap" id="about">
+<p class="eyebrow" data-ms="Tentang saya">About me</p><div class="about-grid"><div><h2 data-ms="Strategi yang menghasilkan tindakan.">Strategy that turns into action.</h2>
+<p class="statement" style="margin-top:25px" data-ms="Saya menghubungkan pemasaran, operasi dan kreativiti untuk menarik pelanggan, membina komuniti dan meningkatkan hasil perniagaan.">I connect marketing, operations and creativity to acquire customers, build communities and grow businesses.</p></div><div class="detail">
+<p data-ms="Pengalaman saya merangkumi iklan digital, e-dagang, pemasaran acara sukan, pembangunan komuniti, kepimpinan pasukan dan pengurusan gim. Saya menilai kesan kempen terhadap pertanyaan, jualan dan kunjungan berulang.">My experience spans digital advertising, e-commerce, sports event marketing, community development, team leadership and gym operations. I track how campaigns affect enquiries, sales and repeat visits.</p>
+<p data-ms="Kini, saya sedang membangunkan kemahiran dalam AI agentik, aliran kerja pemasaran dan automasi untuk menggabungkan strategi manusia dengan teknologi.">I'm currently developing my capabilities in agentic AI, marketing workflows and automation to combine human strategy with technology.</p><div class="focus-list"><span class="tag" data-ms="Strategi pemasaran">Marketing strategy</span><span class="tag" data-ms="Pertumbuhan hasil">Revenue growth</span><span class="tag" data-ms="Arah kreatif">Creative direction</span><span class="tag" data-ms="AI & automasi">AI & automation</span></div></div></div></section>
+<section class="section bg" id="cases"><div class="wrap"><div class="section-header"><div>
+<p class="eyebrow" data-ms="Kajian kes terpilih">Selected case studies</p><h2 data-ms="Hasil yang boleh diukur.">Results you can measure.</h2></div>
+<p class="intro" data-ms="Empat contoh bagaimana strategi dan pelaksanaan menyokong pertumbuhan perniagaan.">Four examples of how strategy and execution supported commercial growth.</p></div><div class="case-grid">
+<article class="case dark"><div>
+<p class="meta">PinkLady · 2017–2018</p><div class="num">3,000<small>+</small></div>
+<h3 data-ms="Prospek setiap bulan.">Leads. Every month.</h3>
+<p data-ms="Kos per prospek RM1–RM3 dikekalkan dalam tempoh setahun.">RM1–RM3 cost per lead maintained over a one-year period.</p></div><details class="case-details"><summary data-ms="Pendekatan saya">My approach</summary>
+<p data-ms="Merancang dan mengoptimumkan kempen digital melalui Facebook, Instagram dan Google Ads, serta memantau prestasi iklan.">Planned and optimized digital campaigns across Facebook, Instagram and Google Ads while monitoring advertising performance.</p></details></article>
+<article class="case"><div>
+<p class="meta">Uptown Sports · 2022–<span data-ms="Kini">Present</span></p><div class="num">4,000<small>+</small></div>
+<h3 data-ms="Membina komuniti aktif.">Building active communities.</h3>
+<p data-ms="Peserta bulanan dalam bola jaring, bola tampar, frisbee, futsal dan bola baling.">Monthly active participants across netball, volleyball, frisbee, futsal and handball.</p></div><details class="case-details"><summary data-ms="Pendekatan saya">My approach</summary>
+<p data-ms="Membangunkan strategi untuk menarik dan mengekalkan komuniti sukan, membina perkongsian serta menyokong acara dan promosi.">Developed strategies to attract and retain sports communities, build partnerships, and support events and promotions.</p></details></article>
+<article class="case"><div>
+<p class="meta">PapaJay · 2020–2021</p><div class="num">RM50<small>k</small></div>
+<h3 data-ms="Jualan harian melalui kolaborasi.">Daily sales through collaboration.</h3>
+<p data-ms="Jualan harian sehingga RM50,000 melalui kempen kolaborasi Siakap Keli.">Up to RM50,000 in daily sales through a Siakap Keli collaboration campaign.</p></div><details class="case-details"><summary data-ms="Pendekatan saya">My approach</summary>
+<p data-ms="Mengurus saluran e-dagang dan kempen periklanan serta membina rangkaian pengedaran melalui perekrutan 1,000 ejen dropship.">Managed e-commerce channels and advertising while developing a distribution network through the recruitment of 1,000 dropship agents.</p></details></article>
+<article class="case dark"><div>
+<p class="meta">Bull Fitness</p><div class="num">RM250<small>k</small></div>
+<h3 data-ms="Pertumbuhan jualan gim.">Gym sales growth.</h3>
+<p data-ms="Anggaran jualan tahun pertama, dengan pengekalan keahlian sebanyak 80%.">Bull Fitness generated about RM250,000 in first-year sales and retained 80% of members.</p></div><details class="case-details"><summary data-ms="Pendekatan saya">My approach</summary>
+<p data-ms="Menggabungkan pemasaran, jualan, operasi harian, pengambilan kakitangan dan pengurusan keahlian untuk menyokong pertumbuhan gim.">Integrated marketing, sales, daily operations, staff recruitment and membership management to support gym growth.</p></details></article>
+</div></div></section>
+<section class="section wrap" id="experience"><div class="section-header"><div>
+<p class="eyebrow" data-ms="Pengalaman kerjaya">Career experience</p><h2 data-ms="Pengalaman merentas industri.">Experience across industries.</h2></div>
+<p class="intro" data-ms="Daripada jualan, pemasaran digital dan e-dagang kepada kepimpinan pemasaran dan operasi.">From sales, digital advertising and e-commerce to marketing leadership and operations.</p></div><div class="career-list">
+<article class="job"><time>2022 – <span data-ms="Kini">Present</span></time><div>
+<h3 data-ms="Pengurus Pemasaran & Pengurus Gim">Marketing Manager & Gym Manager</h3><div class="org">Uptown Sports · SportsAsia · Bull Fitness</div>
+<p data-ms="Menerajui strategi pemasaran merentas fasiliti sukan, acara, barangan dan operasi gim. Saya membangunkan komuniti, perkongsian dan pemerolehan pelanggan.">I lead marketing across sports facilities, events, merchandising and gym operations. I develop communities, partnerships and customer acquisition. Concurrent roles under the same management.</p></div></article>
+<article class="job"><time>2021 – 2022</time><div>
+<h3 data-ms="Penasihat Takaful">Takaful Advisor</h3><div class="org">AIA Takaful</div>
+<p data-ms="Pemerolehan pelanggan, analisis keperluan, konsultasi dan pengurusan hubungan pelanggan.">Customer acquisition, needs analysis, consultation and relationship management.</p></div></article>
+<article class="job"><time>2020 – 2021</time><div>
+<h3 data-ms="Pengurus Pemasaran">Marketing Manager</h3><div class="org">PapaJay</div>
+<p data-ms="Membangunkan e-dagang Shopee dan Lazada, kempen iklan serta rangkaian ejen dan pengedaran di Malaysia.">Built Shopee and Lazada e-commerce channels, advertising campaigns and agent distribution networks across Malaysia.</p></div></article>
+<article class="job"><time>2019 – 2020<br>2015 – 2017</time><div>
+<h3 data-ms="Pengurus Gim">Gym Manager</h3><div class="org">Bull Fitness</div>
+<p data-ms="Mengurus pembukaan gim, operasi, jualan, pemasaran, kakitangan, penyelenggaraan dan SOP.">Managed gym opening, operations, sales, marketing, staffing, maintenance and SOPs.</p></div></article>
+<article class="job"><time>2018 – 2019</time><div>
+<h3 data-ms="Pembantu Jualan">Sales Assistant</h3><div class="org">DN Perfume</div>
+<p data-ms="Menjana prospek dan menutup jualan; jualan harian meningkat daripada RM700 kepada RM3,500.">Generated leads and closed sales. Daily sales increased from RM700 to RM3,500.</p></div></article>
+<article class="job"><time>2017 – 2018</time><div>
+<h3 data-ms="Pengurus Pemasaran Digital">Digital Marketing Manager</h3><div class="org">PinkLady</div>
+<p data-ms="Melaksanakan kempen pemasaran digital, mengoptimumkan ROI dan melatih pasukan pemasaran digital syarikat lain.">Executed digital marketing campaigns, optimized ROI and trained another company's digital marketing team.</p></div></article>
+<article class="job"><time>2012 – 2014</time><div>
+<h3 data-ms="Penyelia Bengkel Kereta">Car Workshop Supervisor</h3><div class="org">Rebut Engineering</div>
+<p data-ms="Mengurus jadual tenaga kerja, inventori, pembelian dan khidmat pelanggan.">Managed manpower scheduling, inventory, purchasing and customer service.</p></div></article>
+</div></section>
+<section class="section bg" id="work"><div class="wrap"><div class="section-header"><div>
+<p class="eyebrow" data-ms="Portfolio kreatif & kandungan">Creative & content portfolio</p><h2 data-ms="Dari idea kepada hasil.">From idea to execution.</h2></div>
+<p class="intro" data-ms="Bidang kerja kreatif yang akan dipaparkan bersama bahan projek sebenar.">Selected creative disciplines. Original project samples will be added to this collection.</p></div><div class="work-grid">
+<article class="work"><div class="work-art art-event" aria-hidden="true"><div class="symbol"></div></div><div class="work-copy">
+<h3 data-ms="Fotografi acara">Event photography</h3>
+<p data-ms="Penceritaan acara, pertandingan dan komuniti sukan.">Event storytelling, competitions and active sports communities.</p><span class="status" data-ms="Sampel foto belum dimuat naik">Photo samples not yet uploaded</span></div></article>
+<article class="work"><div class="work-art art-design" aria-hidden="true"><div class="symbol"></div></div><div class="work-copy">
+<h3 data-ms="Reka bentuk grafik">Graphic design</h3>
+<p data-ms="Bahan kempen, poster promosi dan komunikasi jenama.">Campaign materials, promotional posters and brand communication.</p><span class="status" data-ms="Sampel reka bentuk belum dimuat naik">Design samples not yet uploaded</span></div></article>
+<article class="work"><div class="work-art art-video" aria-hidden="true"><div class="symbol"></div></div><div class="work-copy">
+<h3 data-ms="Video & kandungan">Video & content</h3>
+<p data-ms="Kandungan media sosial, sorotan acara dan video bentuk pendek.">Social-first content, event highlights and short-form video.</p><span class="status" data-ms="Sampel video belum dimuat naik">Video samples not yet uploaded</span></div></article>
+</div>
+<p class="small-note" data-ms="Ilustrasi kategori di atas bukan contoh projek sebenar.">The category illustrations above are not actual project samples.</p></div></section>
+<section class="section wrap" id="skills"><div class="section-header"><div>
+<p class="eyebrow" data-ms="Kemahiran & alatan">Skills & tools</p><h2 data-ms="Strategi. Kreativiti. Teknologi.">Strategy. Creativity. Technology.</h2></div>
+<p class="intro" data-ms="Gabungan kemahiran pemasaran, komersial dan operasi praktikal.">A practical combination of marketing, commercial and operational capabilities.</p></div><div class="skills-grid">
+<div class="skill-group">
+<h3 data-ms="Pemasaran & pertumbuhan">Marketing & growth</h3>
+<p data-ms="Strategi pemasaran · Pemerolehan pelanggan · Penjanaan prospek · Pembangunan jenama · Pengurusan kempen · Pengekalan pelanggan">Marketing strategy · Customer acquisition · Lead generation · Brand development · Campaign management · Customer retention</p></div>
+<div class="skill-group">
+<h3 data-ms="Platform digital">Digital platforms</h3><p>Meta Ads Manager · Google Ads · TikTok for Business · Shopee Ads · Instagram · Facebook · Lazada</p></div>
+<div class="skill-group">
+<h3 data-ms="Alatan kreatif">Creative tools</h3><p>Adobe Illustrator · Adobe Photoshop · Adobe InDesign · Canva · CapCut · Filmora</p></div>
+<div class="skill-group">
+<h3 data-ms="Operasi & teknologi baharu">Operations & emerging tech</h3>
+<p data-ms="Microsoft Excel · Pembangunan SOP · Kepimpinan pasukan · Pembangunan perniagaan · Pembelajaran AI agentik dan automasi aliran kerja">Microsoft Excel · SOP development · Team leadership · Business development · Learning agentic AI and workflow automation</p></div>
+<a class="summary-link" href="#certifications" data-ms="Pendidikan dan sijil">Education and certifications</a></div></section>
+<section class="section bg" id="certifications"><div class="wrap"><div class="section-header"><div>
+<p class="eyebrow" data-ms="Pendidikan & pembangunan profesional">Education & professional development</p><h2 data-ms="Sentiasa berkembang.">Always developing.</h2></div></div><div class="cert-grid"><div class="cert-box">
+<h3 data-ms="Pendidikan">Education</h3><ul><li data-ms="Diploma Kejuruteraan Mekanikal — Politeknik Tuanku Syed Sirajuddin, Perlis (2012)">Diploma in Mechanical Engineering — Politeknik Tuanku Syed Sirajuddin, Perlis (2012)</li></ul></div><div class="cert-box">
+<h3 data-ms="Sijil profesional & latihan">Certifications & training</h3><ul><li data-ms="Jurulatih Gim Bertauliah — Tahap 1">Certified Gym Instructor — Level 1</li><li data-ms="Jurulatih Peribadi Bertauliah — Tahap 2">Certified Personal Trainer — Level 2</li><li>Meta Blueprint — Digital Marketing & Advertising Training (2018)</li><li>7-Figure Marketing Plan — Firdaus Mustazar</li><li>Team Marketing Management Strategy — Vennea University</li></ul></div></div></div></section>
+<section class="contact" id="contact"><div class="wrap">
+<p class="eyebrow" data-ms="Hubungi saya">Get in touch</p><h2 data-ms="Mari bina sesuatu yang bermakna.">Let's build something meaningful.</h2>
+<p data-ms="Terbuka kepada peluang kerjaya, projek pemasaran dan kolaborasi kreatif.">Open to career opportunities, marketing projects and creative collaborations.</p><div class="actions"><a class="btn" href="https://wa.me/60182069161" target="_blank" rel="noopener" data-ms="Mesej saya di WhatsApp">Message me on WhatsApp</a><a class="btn outline" href="Nazmi-Yusof-Resume.pdf" download="Nazmi-Yusof-Resume.pdf" data-ms="Muat turun resume">Download résumé</a></div></div></section>
+</main><footer class="footer"><div class="wrap"><span>© 2026 Muhammad Nazmi Yusof</span><a href="#top" data-ms="Kembali ke atas">Back to top</a></div></footer>
+<script>
+const translated=[...document.querySelectorAll('[data-ms]')];translated.forEach(el=>el.dataset.en=el.textContent);const buttons={en:document.getElementById('en'),ms:document.getElementById('ms')};function setLang(lang){translated.forEach(el=>el.textContent=el.dataset[lang]);document.documentElement.lang=lang;
+document.querySelector('nav').setAttribute('aria-label',lang==='ms'?'Navigasi utama':'Main navigation');
+document.title=lang==='ms'?'Nazmi Yusof — Pemasaran & AI':'Nazmi Yusof — Marketing, Growth & AI';for(const k of Object.keys(buttons)){buttons[k].classList.toggle('active',k===lang);buttons[k].setAttribute('aria-pressed',String(k===lang))}try{localStorage.setItem('ny-language',lang)}catch(e){}}buttons.en.addEventListener('click',()=>setLang('en'));buttons.ms.addEventListener('click',()=>setLang('ms'));try{if(localStorage.getItem('ny-language')==='ms')setLang('ms')}catch(e){}
+const menu=document.querySelector('.menu'),links=document.getElementById('navLinks');function closeMenu(){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',event=>{if(event.key==='Escape' && links.classList.contains('open')){closeMenu();menu.focus()}});
+document.addEventListener('click',event=>{if(!event.target.closest('.nav'))closeMenu()});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+for(const button of document.querySelectorAll('.btn')){
+  button.addEventListener('pointermove',event=>{
+    if(reduced.matches || event.pointerType==='touch')return;
+    const box=button.getBoundingClientRect();
+    button.style.setProperty('--glint',100*(event.clientX-box.left)/box.width+'%');
+  });
+  button.addEventListener('pointerleave',()=>button.style.removeProperty('--glint'));
+}
+</script></body></html>
