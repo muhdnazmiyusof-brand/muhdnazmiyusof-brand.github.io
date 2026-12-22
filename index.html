@@ -214,7 +214,7 @@
 /* Focusing a hero button must not scroll the portrait inside its own frame. */
 .hero{overflow:clip}
 /* Static text stays in the layout and accessibility tree during the count. */
-.metric strong,.case .num{position:relative;font-variant-numeric:tabular-nums}
+.metric strong,.case .num,.score{position:relative;font-variant-numeric:tabular-nums}
 .count-frame{display:none}
 @media screen and (prefers-reduced-motion:no-preference){
   .scroll-fade{opacity:var(--visibility,1);transition:opacity .24s cubic-bezier(.2,.65,.35,1)}
@@ -291,6 +291,191 @@ body:has(#gallery[open]){overflow:hidden}
 .scene{overflow:hidden}
 @media(min-width:741px){.feature:first-child .scene img+img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%);mask-image:linear-gradient(90deg,transparent,#000 26%)}}
 @media(max-width:740px){.highlights:after{background:linear-gradient(0deg,#0a0b11 0%,#0a0b11ee 36%,transparent 53%,transparent 86%,#000a)}}
+/* Brand projects and sports leadership */
+#brands,.section#sports{padding-block:clamp(64px,7vw,110px)}
+#brands [hidden],#sports [hidden],.zoom [hidden],#clients[hidden]{display:none}
+#brands h4,#sports h4{font-size:21px;line-height:1.22;letter-spacing:-.035em;margin:0 0 10px}
+#brands h3{font-size:clamp(32px,3vw,44px);line-height:1.07;text-wrap:balance}
+.brand-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.brand-switch button{padding:16px 10px;border-radius:22px;display:flex;align-items:center;justify-content:center;gap:17px;color:#34373c;background:linear-gradient(150deg,#f8f9fb,#f2f3f7);font-weight:600;font-size:17px;letter-spacing:-.02em;min-width:0;border:1px solid #e8e9ee;transition:background .2s,box-shadow .2s}
+.brand-switch img{width:96px;height:64px;object-fit:contain}
+.brand-switch button[aria-pressed=true]{background:#fff;color:#101114;box-shadow:0 0 0 1.5px #1b1e26,0 6px 14px #16224214;border-color:transparent}
+.story{background:#f5f5f7;border-radius:32px;padding:clamp(24px,3.5vw,46px)}
+.spotlight,.sports-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4.2vw,66px);align-items:center}
+.story .eyebrow{letter-spacing:.105em;color:#5a5b63}
+.bio{color:#54565c;font-size:17px;line-height:1.54;margin-top:17px;text-wrap:pretty}
+.spotlight .networks{margin-top:26px}
+.spotlight h4{padding-top:25px}
+.results{display:flex;gap:clamp(15px,3.4vw,56px);margin:28px 0 14px}
+.spotlight h4+.results{margin-top:15px}
+.results>div{min-width:0}
+.score{display:block;line-height:1.1;letter-spacing:-.045em;font-size:clamp(28px,3vw,42px)}
+.score small{font-size:.82em}
+.results>div>span{font-size:14px;line-height:1.4;color:#62636a;display:block;margin-top:5px}
+.collection,.corp{margin-top:36px;padding-top:30px;border-top:1px solid #dddfe4}
+.corp .bio{max-width:680px;margin:0 0 5px}
+.corp .deck{max-width:820px;margin:20px auto 0}
+.badges{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));margin-top:18px}
+.badges>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:white;padding:14px;border-radius:18px;text-align:center;min-width:0}
+.badges img{width:100%;height:88px;object-fit:contain;max-width:146px}
+.badges span{font-size:14px;line-height:1.34;font-weight:550;text-wrap:balance}
+#clients .badges{margin-top:36px}
+#clients .badges>div{background:#f6f6f8}
+.deck,.spotlight>*,.role-body,.event-gallery,.sports-grid>*{min-width:0}
+.deck{background:white;padding:10px;border-radius:23px;box-shadow:0 6px 32px #1423410a,0 0 0 1px #00000006}
+.frame{background:#16171a;position:relative;overflow:clip;display:grid;width:100%;aspect-ratio:1.36;border-radius:16px;padding:0;border:0;isolation:isolate;touch-action:pan-y;cursor:zoom-in}
+.frame img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain}
+.frame.photo img{object-fit:cover}
+#panel-uptown .spotlight .frame,#panel-bull .frame{aspect-ratio:1.17;background:linear-gradient(120deg,#211530,#391636)}
+#panel-bull .frame{background:#22191b}
+.expand{position:absolute;right:12px;top:12px;width:38px;height:38px;background:#10121a77;backdrop-filter:blur(12px);color:white;font-size:22px;border-radius:50%;border:1px solid #fff6;display:grid;place-content:center}
+.below{padding:15px 10px 8px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.slide-info{flex:1;min-width:min(180px,100%)}
+.slide-info>*{display:block}
+.slide-info small{font-size:11px;text-transform:uppercase;color:#62636a;letter-spacing:.07em;margin-bottom:4px;font-weight:600}
+.slide-info strong{line-height:1.3;letter-spacing:-.02em;font-size:16px;overflow-wrap:anywhere}
+#sports .ref,#brands .ref{font:inherit;background:none;border:none;color:#175bbb;font-size:14px;font-weight:550;padding:5px 0;display:inline-block}
+.ref:hover{text-decoration:underline}
+.deck .controls,.zoom .controls{gap:6px}
+.deck .controls .position{margin:0 2px;width:42px;text-align:center;letter-spacing:0}
+.deck .btn.round,.zoom .btn.round{font-size:28px;background:#f3f4f7;padding-bottom:3px}
+.deck .btn.round:last-child{font-size:13px;padding:0 0 0 1px}
+.sports-grid{align-items:start;grid-template-columns:1fr 1.05fr}
+.event-gallery{position:sticky;top:104px}
+.event-gallery .frame{aspect-ratio:1.68}
+.event-gallery .deck{margin-bottom:25px}
+.role-row{display:flex;gap:19px;align-items:flex-start;border-top:1px solid #dcdce1;padding:23px 0}
+.org-logo{width:84px;height:84px;flex:none;border-radius:20px;overflow:hidden;background:white;display:grid;place-content:center;letter-spacing:-.04em}
+.org-logo img{width:76px;height:76px;object-fit:contain}
+[data-org=bsc] img{width:84px;height:84px}
+.role-name{display:flex;justify-content:space-between;align-items:baseline;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+#sports .role-name h4{margin:0;font-size:19px}
+.role-name small{color:#585a5f;font-size:13px}
+.role-body strong{font-size:16px;font-weight:550}
+.role-body .bio,.event-gallery .bio{margin:9px 0;font-size:16px}
+.role-body .ref{margin-right:12px}
+.role-body>[data-extras]{display:inline}
+.zoom{background:#17181c;border:none;border-radius:22px;color:white;padding:0;width:min(96vw,1120px)}
+.zoom::backdrop{background:#080912d9;backdrop-filter:blur(12px)}
+body:has(.zoom[open]){overflow:hidden}
+.zoom .media img{height:70vh;height:70dvh;touch-action:pan-y}
+@media(min-width:901px) and (max-width:1200px){.links{gap:14px;font-size:13px}.nav-inner{gap:12px;padding-inline:16px}.nav-tools{gap:9px}.nav-tools .btn{padding-inline:16px}}
+@media(max-width:930px){
+ .spotlight,.sports-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+ .brand-switch button{flex-direction:column;gap:5px;font-size:15px}
+ .event-gallery{position:static;grid-row:1}
+ .spotlight .deck{width:100%;max-width:600px;margin-inline:auto}
+ .badges{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .frame{max-height:440px}
+}
+@media(max-width:600px){
+ #brands .wrap,#sports .wrap{padding-inline:18px}
+ .story{padding:23px 16px;border-radius:23px}
+ .brand-switch{gap:7px}
+ .brand-switch button{padding:10px 2px 12px;gap:4px;line-height:1.2;font-size:clamp(11px,3.25vw,14px);border-radius:16px}
+ .brand-switch img{width:82%;height:53px}
+ #brands h3{font-size:29px}
+ .bio,.role-body .bio,.event-gallery .bio{font-size:15.5px;line-height:1.52}
+ .results{gap:16px}.results>div>span{font-size:13px}
+ .score{font-size:clamp(24px,7.3vw,31px)}
+ .badges{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .badges span{font-size:12.5px}.badges>div{padding:11px 6px}
+ .badges img{height:72px;max-width:110px}
+ .collection,.corp{padding-top:23px;margin-top:24px}
+ .org-logo,[data-org=bsc] img{width:60px;height:60px;border-radius:13px}
+ .org-logo img{width:54px;height:54px}
+ .role-row{gap:12px;padding:20px 0}
+ #sports .role-name h4{font-size:18px}
+ .below{padding:12px 4px 5px;gap:10px}
+ .slide-info{flex-basis:100%}
+ .deck .controls{justify-content:space-between;width:100%}
+ .deck .controls .position{flex:1}
+ .deck{padding:8px;border-radius:20px}
+ #panel-uptown .spotlight .frame,#panel-bull .frame{aspect-ratio:.91}
+ .event-gallery .frame{aspect-ratio:1.4}
+ .spotlight .social{font-size:13px;gap:5px}
+ .spotlight .networks{gap:7px}
+}
+@media(min-width:901px) and (max-width:1120px){
+ .menu{display:grid;place-content:center;width:40px;height:40px;color:#18191c;gap:5px}
+ .menu:before,.menu:after{content:"";width:16px;height:1.6px;background:currentColor;transition:transform .2s}
+ .menu[aria-expanded=true]:before{transform:translateY(3.3px) rotate(45deg)}
+ .menu[aria-expanded=true]:after{transform:translateY(-3.3px) rotate(-45deg)}
+ .nav-inner{height:68px}.brand{margin-right:auto}
+ .links{display:none;position:absolute;inset:68px 0 auto;background:#fbfcfdfc;padding:20px 34px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 12px 30px #13162e14}
+ .links.open{display:flex}
+}
+.brand-switch button:nth-child(3) img{transform:scale(1.48)}
+.brand-switch button:first-child img{transform:scale(1.24)}
+.brand-switch button{overflow:hidden}
+.brand-switch button span{position:relative}
+.event-gallery .slide-info{min-height:98px}
+.deck .btn.round:focus-visible,.zoom .btn.round:focus-visible{outline-offset:1px}
+.deck .below{align-items:flex-start}
+.tmt-emblem{height:80px;width:80px;display:block;overflow:hidden;border-radius:15px;position:relative;margin-bottom:14px}
+.tmt-emblem img{position:absolute;width:654px;max-width:none;left:-169px;top:-46px}
+#brands .ref,.role-body a.ref,.role-body button.ref{min-height:38px}
+@media(max-width:600px){.event-gallery .slide-info{min-height:100px}.spotlight .btn.social:not(.outline){padding-inline:8px}}
+/* Community marks and competition editions */
+[data-marks=community] .badges{grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-marks=community] .badges>div{justify-content:flex-start;padding:20px 12px}
+[data-marks=community] .badges span{max-width:190px}
+[data-marks=competition] .badges:empty{display:none}
+.series-list{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:18px}
+.series{display:flex;gap:19px;align-items:center;background:white;border-radius:20px;padding:18px 20px}
+.series:first-child{grid-row:span 3;display:block;padding:26px}
+.series img{width:88px;height:65px;object-fit:contain;flex:none}
+.series:first-child img{width:114px;height:82px;display:block;margin-bottom:20px}
+.series-body{min-width:0}
+.series small,.event-history h5{font-size:12px;letter-spacing:.07em;font-weight:600;color:#60616a;text-transform:uppercase}
+.series h5{font-size:19px;letter-spacing:-.025em;line-height:1.18;margin:4px 0 0}
+.series:first-child h5{font-size:25px}
+.seasons,.season ul{list-style:none;margin:0;padding:0}
+.seasons{margin-top:16px}
+.seasons li{font-size:15px;line-height:1.4;padding:12px 0 12px 54px;position:relative;border-top:1px solid #ededf0}
+.seasons time{font-weight:600;color:#61636b;font-variant-numeric:tabular-nums;position:absolute;left:0}
+.seasons em{display:inline-block;background:#edf3ff;color:#254e9b;font:600 12px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;padding:4px 9px;border-radius:20px;white-space:nowrap}
+.jump-slide{display:inline-block;border:none;padding:8px 0;background:none;color:#175bbb;font-size:14px;font-weight:550;line-height:1.4}
+.jump-slide:hover,.season a:hover{text-decoration:underline}
+.event-history{margin:18px 0 0}
+.event-history h5{margin:0 0 6px}
+.season{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;border-top:1px solid #dadce1;padding:16px 0}
+.season h6{font-size:18px;line-height:1.25;letter-spacing:-.02em;margin:0}
+.season li{font-size:16px;line-height:1.38;font-weight:570;letter-spacing:-.015em}
+.season li+li{margin-top:14px}
+.season small{display:block;font-weight:400;font-size:14px;color:#5d6068;line-height:1.45;margin-top:3px}
+.season .jump-slide{padding-bottom:2px}
+@media(max-width:850px){
+ .series-list{grid-template-columns:1fr}
+ .series:first-child{grid-row:auto}
+ [data-marks=community] .badges{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #role-msa{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px 13px}
+ #role-msa .org-logo{width:60px;height:60px}
+ #role-msa .org-logo img{width:56px;height:56px}
+ #role-msa .role-body{display:contents}
+ #role-msa .role-name{align-self:center}
+ #role-msa .role-body> :not(.role-name){grid-column:1/-1;justify-self:start}
+ #role-msa .role-body .event-history{justify-self:stretch;margin-top:3px}
+ #role-msa .role-body .bio{margin:0}
+}
+@media(max-width:600px){
+ [data-marks=community] .badges>div{padding:12px 7px}
+ .series,.series:first-child{padding:16px;gap:12px}
+ .series img{width:62px;height:54px}
+ .series:first-child img{width:94px;height:66px}
+ .series:first-child h5{font-size:21px}
+ .series h5{font-size:17px}
+ .series small{font-size:11px}
+ .seasons li{padding-left:44px;font-size:14px}
+ .seasons em{margin-top:5px}
+ .season{grid-template-columns:47px minmax(0,1fr);gap:8px}
+ .season h6{font-size:16px}
+ .season li{font-size:15px}
+ .season .jump-slide{min-height:40px}
+}
+/* Leave headroom above the new, closely framed portrait. */
+@media(min-width:741px){.hero .portrait{height:94%}}
+@media(max-width:740px){.hero .portrait{margin:20px 0 0;width:min(76vw,330px)}}
 </style></head>
 <body>
 <nav class="nav" aria-label="Main navigation">
@@ -300,7 +485,9 @@ body:has(#gallery[open]){overflow:hidden}
 <a href="#about" data-ms="Tentang saya">About</a>
 <a href="#cases" data-ms="Kajian kes">Case studies</a>
 <a href="#experience" data-ms="Kerjaya">Experience</a>
-<a href="#work" data-ms="Karya">Creative work</a>
+<a href="#work" data-ms="Karya">Work</a>
+<a href="#brands" data-ms="Jenama">Brands</a>
+<a href="#sports" data-ms="Persatuan">Associations</a>
 <a href="#skills" data-ms="Kemahiran">Skills</a>
 <a class="mobile-contact" href="#contact" data-ms="Hubungi saya">Contact</a>
 </div>
@@ -320,7 +507,7 @@ body:has(#gallery[open]){overflow:hidden}
 <a class="btn smoke" href="#cases" data-ms="Lihat projek">View my work</a>
 <a class="btn outline" href="Nazmi-Yusof-Resume.pdf" download="Nazmi-Yusof-Resume.pdf" data-ms="Muat turun resume">Download résumé</a>
 </div></div>
-<img class="portrait" src="nazmi-yusof.png" width="1086" height="1448" alt="Muhammad Nazmi Yusof" fetchpriority="high">
+<img class="portrait" src="nazmi-grey-polo-4f45a6c601.png" width="1086" height="1448" alt="Muhammad Nazmi Yusof" fetchpriority="high">
 </div>
 </header>
 <div class="wrap"><div class="metrics"><div class="metric"><strong>10+</strong><small data-ms="Tahun pengalaman profesional">Years of professional experience</small></div><div class="metric"><strong>3,000+</strong><small data-ms="Prospek sebulan di PinkLady">Monthly leads at PinkLady</small></div><div class="metric"><strong>4,000+</strong><small data-ms="Peserta aktif bulanan Uptown Sports">Active monthly sports participants</small></div><div class="metric"><strong>80+</strong><small data-ms="Acara sukan disokong setiap tahun">Sports events supported annually</small></div></div></div>
@@ -340,7 +527,7 @@ body:has(#gallery[open]){overflow:hidden}
 <article class="case"><div>
 <p class="meta">Uptown Sports · 2022–<span data-ms="Kini">Present</span></p><div class="num">4,000<small>+</small></div>
 <h3 data-ms="Membina komuniti aktif.">Building active communities.</h3>
-<p data-ms="Peserta bulanan dalam bola jaring, bola tampar, frisbee, futsal dan bola baling.">Monthly active participants across netball, volleyball, frisbee, futsal and handball.</p></div><details class="case-details"><summary data-ms="Pendekatan saya">My approach</summary>
+<p data-ms="Peserta bulanan dalam komuniti sukan yang saya bina di Uptown Sports.">Monthly participants in the sports communities I built at Uptown Sports.</p></div><details class="case-details"><summary data-ms="Pendekatan saya">My approach</summary>
 <p data-ms="Membangunkan strategi untuk menarik dan mengekalkan komuniti sukan, membina perkongsian serta menyokong acara dan promosi.">Developed strategies to attract and retain sports communities, build partnerships, and support events and promotions.</p></details></article>
 <article class="case"><div>
 <p class="meta">PapaJay · 2020–2021</p><div class="num">RM50<small>k</small></div>
@@ -415,7 +602,8 @@ body:has(#gallery[open]){overflow:hidden}
 <h3 data-ms="Video & kandungan">Video & content</h3>
 <p data-ms="Kandungan media sosial, sorotan acara dan video bentuk pendek.">Social-first content, event highlights and short-form video.</p><div class="samples" data-kind="video"><a href="https://www.instagram.com/bullfitness.official/reel/DhGBFWsSEXb/" target="_blank" rel="noopener noreferrer"><span data-ms="Tonton Reel">Watch reel</span> · Bull Fitness ↗</a><button hidden type="button"><span data-ms="Buka galeri">Open gallery</span> <span class="total"></span> →</button></div></div></article>
 </div>
-<div id="brands"><h3 data-ms="Jenama yang bekerjasama dengan saya">Brands I work with</h3><div class="brand-links"><div><h4>Uptown Sports</h4><div class="networks"><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/uptownsportsbangi/" aria-label="Instagram @uptownsportsbangi"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.7" r="1.2"/></svg><span>Instagram</span></a><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@uptownsports" aria-label="TikTok @uptownsports"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 2h3.4c.3 3 2.3 5 5.2 5.3v3.5a9 9 0 0 1-5.2-1.7v7a6.7 6.7 0 1 1-7-7v3.6a3.1 3.1 0 1 0 3.6 3.1Z"/></svg><span>TikTok</span></a></div></div><div><h4>Bull Fitness</h4><div class="networks"><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/bullfitness.official/" aria-label="Instagram @bullfitness.official"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.7" r="1.2"/></svg><span>Instagram</span></a><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@bullfitnessofficial" aria-label="TikTok @bullfitnessofficial"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 2h3.4c.3 3 2.3 5 5.2 5.3v3.5a9 9 0 0 1-5.2-1.7v7a6.7 6.7 0 1 1-7-7v3.6a3.1 3.1 0 1 0 3.6 3.1Z"/></svg><span>TikTok</span></a></div></div><div><h4>SportsAsia</h4><div class="networks"><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/sportsasia.my/" aria-label="Instagram @sportsasia.my"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.7" r="1.2"/></svg><span>Instagram</span></a></div></div></div></div></div></section>
+</div></section>
+<section id="brands" class="section"><div class="wrap"><div class="section-header"><div><p class="eyebrow" data-ms="Portfolio jenama">Brand portfolio</p><h2 class="" data-ms="Jenama yang saya urus">Brands I work with</h2></div><p class="intro" data-ms="Pilih jenama untuk melihat peranan saya, hasil yang dicapai dan karya kreatif bagi setiap projek.">Choose a brand to see my role, the results and the creative work behind each project.</p></div><div class="brand-switch"><button type="button" aria-controls="panel-uptown" aria-pressed="true"><img loading="lazy" alt="" src="mark-uptown.png"><span>Uptown Sports</span></button><button type="button" aria-controls="panel-bull" aria-pressed="false"><img loading="lazy" alt="" src="mark-bull.png"><span>Bull Fitness</span></button><button type="button" aria-controls="panel-sportsasia" aria-pressed="false"><img loading="lazy" alt="" src="mark-sportsasia.png"><span>SportsAsia</span></button></div><article id="panel-uptown" class="story" ><div class="spotlight"><div><p class="eyebrow" data-ms="Uptown Sports · Pengurus Pemasaran">Uptown Sports · Marketing Manager</p><h3 class="" data-ms="Daripada sesi mingguan ke malam liga">From weekly games to league nights</h3><p class="bio" data-ms="Saya membina komuniti sukan di Bangi melalui sesi permainan mingguan. Pasukan kami menganjurkan liga dan kejohanan supaya pemain juga berpeluang bertanding di luar sesi biasa.">I built sports communities in Bangi around weekly games. Our team runs leagues and tournaments that give players a chance to compete beyond their regular sessions.</p><div class="results"><div><strong class="score">4,000+</strong><span class="" data-ms="peserta aktif sebulan">active participants a month</span></div><div><strong class="score">8</strong><span class="" data-ms="kumpulan sukan dan kecergasan">sports and fitness groups</span></div></div><div class="networks"><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/uptownsportsbangi/" aria-label="Instagram @uptownsportsbangi"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.7" r="1.2"/></svg><span>Instagram</span></a><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@uptownsports" aria-label="TikTok @uptownsports"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 2h3.4c.3 3 2.3 5 5.2 5.3v3.5a9 9 0 0 1-5.2-1.7v7a6.7 6.7 0 1 1-7-7v3.6a3.1 3.1 0 1 0 3.6 3.1Z"/></svg><span>TikTok</span></a></div></div><div class="deck" data-deck="uptown" hidden></div></div><div class="collection" data-marks="community"><h4 class="" data-ms="Komuniti sukan dan kecergasan">Sports and fitness communities</h4><div class="badges"><div><img loading="lazy" alt="" src="mark-netball.png"><span class="" data-ms="Uptown Sports Netball Community">Uptown Sports Netball Community</span></div><div><img loading="lazy" alt="" src="mark-volleyball.png"><span class="" data-ms="Uptown Sports Volleyball Community">Uptown Sports Volleyball Community</span></div><div><img loading="lazy" alt="" src="mark-futsal.png"><span class="" data-ms="Uptown Sports Futsal Community">Uptown Sports Futsal Community</span></div><div><img loading="lazy" alt="" src="mark-frisbee.png"><span class="" data-ms="Uptown Sports Frisbee Community">Uptown Sports Frisbee Community</span></div><div><img loading="lazy" alt="" src="mark-handball.png"><span class="" data-ms="Uptown Sports Handball Community">Uptown Sports Handball Community</span></div><div><img loading="lazy" alt="" src="mark-studio.png"><span class="" data-ms="Bull Fitness Studio">Bull Fitness Studio</span></div><div><img loading="lazy" alt="" src="mark-pound.png"><span class="" data-ms="Pound by Aish">Pound by Aish</span></div><div><img loading="lazy" alt="" src="mark-bull.png"><span class="" data-ms="Bull Fitness Community">Bull Fitness Community</span></div></div></div><div class="collection" data-marks="competition"><h4 class="" data-ms="Liga dan kejohanan">Leagues and tournaments</h4><div class="series-list"><div class="series"><img loading="lazy" alt="" src="mark-bnl.png"><div class="series-body"><small class="" data-ms="Bola jaring · Liga">Netball · League</small><h5>Bangi Netball League</h5><ul class="seasons"><li><time>2025</time> Bangi Netball League 1.0</li><li><time>2026</time> Bangi Netball League 2.0</li><li><time>2027</time> Bangi Netball League Super Shot <em class="" data-ms="Dalam perancangan">In planning</em></li></ul><button class="jump-slide" type="button" data-slide="uptown-art-01-Bangi-Netball-League.jpg" hidden><span class="" data-ms="Lihat rekaan">View design</span> ↗</button></div></div><div class="series"><img loading="lazy" alt="" src="mark-rebound.png"><div class="series-body"><small class="" data-ms="Bola jaring · Kejohanan">Netball · Tournament</small><h5>Netball Rebound</h5></div></div><div class="series"><img loading="lazy" alt="" src="mark-bfl.png"><div class="series-body"><small class="" data-ms="Futsal · Liga">Futsal · League</small><h5>Bangi Futsal League</h5><button class="jump-slide" type="button" data-slide="uptown-art-02-Bangi-Futsal-League.jpg" hidden><span class="" data-ms="Lihat rekaan">View design</span> ↗</button></div></div><div class="series"><img loading="lazy" alt="" src="mark-bvl.png"><div class="series-body"><small class="" data-ms="Bola tampar · Liga">Volleyball · League</small><h5>Bangi Volleyball League</h5></div></div></div><div class="badges"></div></div><div class="corp"><h4 class="" data-ms="Acara sukan korporat">Corporate sports events</h4><p class="bio" data-ms="Pasukan kami menganjurkan acara sukan korporat di Uptown Sports. Saya mengurus promosi bersama pelanggan dan menyelaras penyertaan pasukan serta peserta.">Our team organises sports events for corporate clients at Uptown Sports. I work with clients on promotion and coordinate with teams and participants.</p><a class="ref" href="https://www.instagram.com/uptownsportsbangi/reel/DhHVvfOMHI8/" target="_blank" rel="noopener noreferrer"><span class="" data-ms="Kejohanan Bank Muamalat">Bank Muamalat Championship</span> ↗</a><div class="deck" data-deck="corporate" hidden></div></div></article><article id="panel-bull" class="story" hidden><div class="spotlight"><div><p class="eyebrow" data-ms="Bull Fitness · Pengurus Gim">Bull Fitness · Gym Manager</p><h3 class="" data-ms="Menggalakkan ahli terus aktif">Keeping members coming back</h3><p class="bio" data-ms="Saya membantu membuka Bull Fitness dan mengurus jualan keahlian, promosi serta operasi harian. Bersama pasukan kaunter, saya menjaga pengalaman ahli dari lawatan pertama hingga pembaharuan keahlian.">I helped open Bull Fitness and managed membership sales, promotions and day-to-day operations. I worked with the front desk team on the experience members had from their first visit through renewal.</p><div class="results"><div><strong class="score">RM250<small>k</small></strong><span class="" data-ms="anggaran jualan tahun pertama">approx. first-year sales</span></div><div><strong class="score">80<small>%</small></strong><span class="" data-ms="kadar pengekalan ahli">member retention</span></div></div><div class="networks"><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/bullfitness.official/" aria-label="Instagram @bullfitness.official"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.7" r="1.2"/></svg><span>Instagram</span></a><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@bullfitnessofficial" aria-label="TikTok @bullfitnessofficial"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 2h3.4c.3 3 2.3 5 5.2 5.3v3.5a9 9 0 0 1-5.2-1.7v7a6.7 6.7 0 1 1-7-7v3.6a3.1 3.1 0 1 0 3.6 3.1Z"/></svg><span>TikTok</span></a></div></div><div class="deck" data-deck="bull" hidden></div></div></article><article id="panel-sportsasia" class="story" hidden><div class="spotlight"><div><span class="tmt-emblem"><img alt="Tunggul Melati Trail" loading="lazy" src="trail-art-03-TMT-start-arch.jpg"></span><p class="eyebrow" data-ms="SportsAsia · Pengurus Pemasaran">SportsAsia · Marketing Manager</p><h3 class="" data-ms="Tunggul Melati Trail">Tunggul Melati Trail</h3><p class="bio" data-ms="Saya membantu mengurus pemasaran acara larian denai ini di Sepang. Rekaan 2025 menampilkan identiti acara pada gerbang permulaan, latar pentas dan baju larian.">I helped manage marketing for this trail running event in Sepang. The 2025 race artwork shows how the event identity carried through to the start arch, backdrop and running shirt.</p><h4 class="" data-ms="Pencapaian acara 2026">2026 event results</h4><div class="results"><div><strong class="score">1,525</strong><span class="" data-ms="pelari">runners</span></div><div><strong class="score">25</strong><span class="" data-ms="negara">countries</span></div><div><strong class="score">5,000+</strong><span class="" data-ms="pengunjung">visitors</span></div></div><p class="bio" data-ms="SportsAsia melaporkan nilai publisiti sebanyak RM1.9 juta bagi acara 2026.">SportsAsia reported RM1.9 million in PR value for the 2026 event.</p><a class="ref" href="https://sportsasia.my/portfolio/tunggul-melati-trail-2026/" target="_blank" rel="noopener noreferrer"><span class="" data-ms="Laporan acara SportsAsia">SportsAsia event report</span> ↗</a><div class="networks"><a class="btn social " target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/sportsasia.my/" aria-label="Instagram @sportsasia.my"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.7" r="1.2"/></svg><span>Instagram</span></a></div></div><div class="deck" data-deck="trail" hidden></div></div></article></div></section><section class="section bg" id="sports"><div class="wrap"><div class="section-header"><div><p class="eyebrow" data-ms="Kepimpinan sukan">Sports leadership</p><h2 class="" data-ms="Kelab &amp; persatuan">Clubs &amp; associations</h2></div><p class="intro" data-ms="Saya berkhidmat dalam jawatankuasa sukan dan menerajui pemasaran acara daripada pertandingan tempatan hingga kejohanan kebangsaan.">I serve on sports committees and lead event marketing, from local competitions to national championships.</p></div><div class="sports-grid"><div class="role-list"><article class="role-row" id="role-msa"><div class="org-logo" data-org="msa"><img loading="lazy" alt="" src="mark-msa.png"></div><div class="role-body"><div class="role-name"><h4>Malaysia Strongestman Association</h4><small>2022–<span class="" data-ms="kini">present</span></small></div><strong class="" data-ms="Timbalan Setiausaha">Deputy Secretary</strong><p class="bio" data-ms="Saya menerajui pemasaran Malaysia’s Strongest Man &amp; Woman pada 2023 dan 2024. Saya turut membantu jawatankuasa merancang KASUKE 2025.">I led marketing for Malaysia’s Strongest Man &amp; Woman in 2023 and 2024. I also helped the committee plan KASUKE 2025.</p><a class="ref" href="https://malaysiastrongestman.com/team/" target="_blank" rel="noopener noreferrer"><span class="" data-ms="Jawatankuasa persatuan">Association committee</span> ↗</a><div class="event-history"><h5 class="" data-ms="Acara terpilih mengikut edisi">Selected events by edition</h5><div class="season"><h6>2025</h6><ul><li><div><a href="https://malaysiastrongestman.com/kasuke-2025/" target="_blank" rel="noopener noreferrer">Karnival Sukan Kecergasan (KASUKE) 2025&nbsp;↗</a></div><small>Elmina Lakeside Mall</small><small class="" data-ms="Berlangsung pada 3 Januari 2026">Held on 3 January 2026</small><button class="jump-slide" type="button" data-slide="msa-art-02-KASUKE-Strongestman-2025.jpg" hidden><span class="" data-ms="Lihat rekaan">View design</span> ↗</button></li><li><div><a href="https://malaysiastrongestman.com/msm-2025/" target="_blank" rel="noopener noreferrer">Malaysia’s Strongest Man &amp; Woman&nbsp;↗</a></div><small>D’Star Arena, Ampang</small><button class="jump-slide" type="button" data-slide="msa-art-01-Malaysia-Strongest-Man-and-Woman-2025.jpg" hidden><span class="" data-ms="Lihat rekaan">View design</span> ↗</button></li><li><div><a href="https://malaysiastrongestman.com/fsm-2025/" target="_blank" rel="noopener noreferrer">FELDA Strongest Man&nbsp;↗</a></div><small>MITEC, Kuala Lumpur</small><button class="jump-slide" type="button" data-slide="msa-photo-02-Felda-Strongest-Man-2025.jpg" hidden><span class="" data-ms="Lihat foto">View photo</span> ↗</button></li></ul></div><div class="season"><h6>2024</h6><ul><li><div><a href="https://malaysiastrongestman.com/msm-2024/" target="_blank" rel="noopener noreferrer">Malaysia’s Strongest Man &amp; Woman&nbsp;↗</a></div><small>A’Famosa, Melaka</small><button class="jump-slide" type="button" data-slide="msa-photo-01-A-Famosa-Melaka-2024.jpg" hidden><span class="" data-ms="Lihat foto">View photo</span> ↗</button></li><li><div><a href="https://malaysiastrongestman.com/kesuke-strongestman-2024/" target="_blank" rel="noopener noreferrer">Kejohanan Sukan Kecergasan (KESUKE)&nbsp;↗</a></div><small>Pavilion Bukit Jalil</small></li></ul></div><div class="season"><h6>2023</h6><ul><li><div><a href="https://malaysiastrongestman.com/msm-2023/" target="_blank" rel="noopener noreferrer">Malaysia’s Strongest Man &amp; Woman&nbsp;↗</a></div><small>Farm Fresh, Serdang</small></li><li><div>Hari Sukan Negara</div><small>Putrajaya</small></li></ul></div></div><div data-extras="msa"></div></div></article><article class="role-row" id="role-psa"><div class="org-logo" data-org="psa"><img loading="lazy" alt="" src="mark-psa.png"></div><div class="role-body"><div class="role-name"><h4>Putrajaya Strongestman Association</h4><small>2025–<span class="" data-ms="kini">present</span></small></div><strong class="" data-ms="Bendahari">Treasurer</strong><p class="bio" data-ms="Saya mengurus rekod dan laporan kewangan persatuan. Kami menganjurkan acara tarik trak dan terbalikkan tayar sempena Pull and Flip Challenge 2026 di Uptown Sports, Bangi.">I look after the association’s financial records and reporting. Our 2026 Pull and Flip Challenge brought truck pulling and tyre flipping to Uptown Sports in Bangi.</p><div data-extras="psa"></div></div></article><article class="role-row" id="role-bsc"><div class="org-logo" data-org="bsc"><img loading="lazy" alt="" src="mark-bsc.png"></div><div class="role-body"><div class="role-name"><h4>Bull Strongestman Club</h4><small>2025–<span class="" data-ms="kini">present</span></small></div><strong class="" data-ms="Presiden">President</strong><div data-extras="bsc"></div></div></article><article class="role-row" id="role-sac"><div class="org-logo" data-org="sac"><img loading="lazy" alt="" src="mark-sac.png"></div><div class="role-body"><div class="role-name"><h4>SportsAsia Athletic Club</h4><small>2025–<span class="" data-ms="kini">present</span></small></div><strong class="" data-ms="Setiausaha">Secretary</strong><p class="bio" data-ms="Saya diberi tanggungjawab menyediakan dokumen pendaftaran kelab untuk Pejabat Pesuruhjaya Sukan.">I was tasked with preparing the club’s registration documents for the Sports Commissioner’s Office.</p><div data-extras="sac"></div></div></article><article class="role-row" id="role-ssa"><div class="org-logo" data-org="ssa"><b>SSA</b></div><div class="role-body"><div class="role-name"><h4>Selangor Strongestman Association</h4><small>2022–2025</small></div><strong class="" data-ms="Setiausaha">Secretary</strong><div data-extras="ssa"></div></div></article></div><div class="event-gallery"><div class="deck" data-deck="sports" hidden></div><h4 class="" data-ms="Ketua pemasaran acara">Event marketing lead</h4><p class="bio" data-ms="Saya mengetuai pemasaran Felda Strongestman 2025 di MITEC yang menarik 415 peserta. Saya turut menerajui pemasaran Kejohanan Sukan Kecergasan di Pavilion Bukit Jalil pada 2024 dan Hari Sukan Negara di Putrajaya pada 2023.">I led marketing for Felda Strongestman 2025 at MITEC, which drew 415 participants. My earlier events include Kejohanan Sukan Kecergasan at Pavilion Bukit Jalil in 2024 and Hari Sukan Negara in Putrajaya in 2023.</p></div></div></div></section><section id="clients" hidden class="section"><div class="wrap"><p class="eyebrow" data-ms="Reka bentuk korporat">Corporate design</p><h2 class="" data-ms="Pelanggan terpilih">Selected clients</h2><div class="badges"></div></div></section>
 <section class="section wrap" id="skills"><div class="section-header"><div>
 <p class="eyebrow" data-ms="Kemahiran & alatan">Skills & tools</p><h2 data-ms="Strategi. Kreativiti. Teknologi.">Strategy. Creativity. Technology.</h2></div>
 <p class="intro" data-ms="Gabungan kemahiran pemasaran, komersial dan operasi praktikal.">A practical combination of marketing, commercial and operational capabilities.</p></div><div class="skills-grid">
@@ -439,7 +627,7 @@ body:has(#gallery[open]){overflow:hidden}
 <p data-ms="Terbuka kepada peluang kerjaya, projek pemasaran dan kolaborasi kreatif.">Open to career opportunities, marketing projects and creative collaborations.</p><div class="actions"><a class="btn" href="https://wa.me/60182069161" target="_blank" rel="noopener" data-ms="Mesej saya di WhatsApp">Message me on WhatsApp</a><a class="btn outline" href="Nazmi-Yusof-Resume.pdf" download="Nazmi-Yusof-Resume.pdf" data-ms="Muat turun resume">Download résumé</a></div><div class="personal"><h3 data-ms="Akaun peribadi saya">Personal accounts</h3><div class="networks"><a class="btn social outline" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/encik.nazmi/" aria-label="Instagram @encik.nazmi"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.5" cy="6.7" r="1.2"/></svg><span>Instagram<small>@encik.nazmi</small></span></a><a class="btn social outline" target="_blank" rel="noopener noreferrer" href="https://www.threads.com/@encik.nazmi" aria-label="Threads @encik.nazmi"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M20.6 8C19.5 3.8 16.4 2 12.2 2 6 2 3.3 6 3.3 12S6 22 12.2 22c5 0 8.1-2.4 8.1-6.1 0-3.3-3.3-5-7.4-5-3.2 0-4.9 1.3-4.9 3.3s1.5 2.9 3.4 2.9c3.5 0 4.3-2.4 4.3-5.3 0-3.6-1.3-5.1-3.9-5.1-1.6 0-2.8.6-3.6 1.8"/></svg><span>Threads<small>@encik.nazmi</small></span></a><a class="btn social outline" target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@encik.nami" aria-label="TikTok @encik.nami"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13 2h3.4c.3 3 2.3 5 5.2 5.3v3.5a9 9 0 0 1-5.2-1.7v7a6.7 6.7 0 1 1-7-7v3.6a3.1 3.1 0 1 0 3.6 3.1Z"/></svg><span>TikTok<small>@encik.nami</small></span></a></div></div></div></section>
 </main><footer class="footer"><div class="wrap"><span>© 2026 Muhammad Nazmi Yusof</span><a href="#top" data-ms="Kembali ke atas">Back to top</a></div></footer><dialog id="gallery" aria-labelledby="caption"><div class="viewer"><div class="toolbar"><strong id="caption"></strong><button class="btn round close" type="button"><span class="sr" data-ms="Tutup">Close</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div><div class="media"></div><div class="controls"><button class="btn round back" type="button"><span class="sr" data-ms="Sebelumnya">Previous</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="position" aria-live="polite"></span><button class="btn round forward" type="button"><span class="sr" data-ms="Seterusnya">Next</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></dialog>
 <script>
-const translated=[...document.querySelectorAll('[data-ms]')];translated.forEach(el=>el.dataset.en=el.textContent);const buttons={en:document.getElementById('en'),ms:document.getElementById('ms')};function setLang(lang){translated.forEach(el=>el.textContent=el.dataset[lang]);document.documentElement.lang=lang;
+const translated=[...document.querySelectorAll('[data-ms]')];translated.forEach(el=>el.dataset.en=el.textContent);const buttons={en:document.getElementById('en'),ms:document.getElementById('ms')};function setLang(lang){translated.forEach(el=>el.textContent=el.dataset[lang]);document.documentElement.lang=lang;document.dispatchEvent(new Event('portfolio-language'));
 document.querySelector('nav').setAttribute('aria-label',lang==='ms'?'Navigasi utama':'Main navigation');
 document.title=lang==='ms'?'Nazmi Yusof — Pemasaran & AI':'Nazmi Yusof — Marketing, Growth & AI';for(const k of Object.keys(buttons)){buttons[k].classList.toggle('active',k===lang);buttons[k].setAttribute('aria-pressed',String(k===lang))}try{localStorage.setItem('ny-language',lang)}catch(e){}}buttons.en.addEventListener('click',()=>setLang('en'));buttons.ms.addEventListener('click',()=>setLang('ms'));try{if(localStorage.getItem('ny-language')==='ms')setLang('ms')}catch(e){}
 const menu=document.querySelector('.menu'),links=document.getElementById('navLinks');function closeMenu(){links.classList.remove('open');menu.setAttribute('aria-expanded','false')}menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open))});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
@@ -494,6 +682,162 @@ for(const button of document.querySelectorAll('.btn')){
   play(playing);
 })();
 
+// The existing Pages manifest drives both the work galleries and these project collections.
+const projectButtons=[...document.querySelectorAll('.brand-switch button')];
+function chooseProject(current){
+  for(const button of projectButtons){
+    const active=current===button;
+    button.setAttribute('aria-pressed',String(active));
+    document.getElementById(button.getAttribute('aria-controls')).hidden=!active;
+  }
+  document.dispatchEvent(new Event('project-change'));
+  window.dispatchEvent(new Event('resize'));
+}
+projectButtons.forEach(button=>button.onclick=()=>chooseProject(button));
+function setupProjects(paths){
+  const lang=(en,ms)=>document.documentElement.lang==='ms'?ms:en;
+  const files=paths.filter(x=>typeof x==='string').map(x=>x.replace(/^\//,'')).filter(x=>/^[^/]+\.(?:png|webp|jpe?g)$/i.test(x)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+  const url=x=>'./'+encodeURIComponent(x);
+  const clean=x=>x.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+  const build=(tag,cl,inner)=>{
+    const el=document.createElement(tag);
+    if(cl)el.className=cl;
+    if(inner)el.textContent=inner;
+    return el;
+  };
+  const marks={community:document.querySelector('[data-marks="community"] .badges'),competition:document.querySelector('[data-marks="competition"] .badges'),client:document.querySelector('#clients .badges')};
+  const sets={uptown:[],bull:[],trail:[],corporate:[],sports:[]};
+  const clubs={msa:'MSA',psa:'Putrajaya',bsc:'Bull Strongestman Club',sac:'SportsAsia Athletic Club',ssa:'Selangor'};
+  const national='https://malaysiastrongestman.com/';
+  const race='https://sportsasia.my/portfolio/tunggul-melati-trail-2026/';
+  const credits={
+    'msa-photo-01-A-Famosa-Melaka-2024.jpg':national+'msm-2024/',
+    'msa-photo-02-Felda-Strongest-Man-2025.jpg':national+'fsm-2025/',
+    'psa-photo-01-Putrajaya-Strongest-Man-and-Woman-2026.jpg':national+'psmw-2026/',
+    'trail-photo-01-Race-start-2026.webp':race,'trail-photo-02-On-the-course-2026.webp':race,'trail-photo-03-Event-partners-2026.webp':race
+  };
+  const names={
+    'msa-photo-01-A-Famosa-Melaka-2024.jpg':["Malaysia’s Strongest Man & Woman · A’Famosa 2024"],
+    'msa-photo-02-Felda-Strongest-Man-2025.jpg':['Felda Strongest Man · MITEC 2025'],
+    'msa-art-01-Malaysia-Strongest-Man-and-Woman-2025.jpg':['Malaysia’s Strongest Man & Woman 2025'],
+    'bull-art-01-Stairwell-concept.jpg':['Stairwell signage concept','Konsep papan tanda tangga'],
+    'trail-photo-01-Race-start-2026.webp':['Race start · 2026','Permulaan perlumbaan · 2026'],
+    'trail-photo-02-On-the-course-2026.webp':['On the course · 2026','Di laluan denai · 2026'],
+    'trail-photo-03-Event-partners-2026.webp':['Event partners · 2026','Rakan acara · 2026'],
+    'trail-art-02-TMT-13-km-shirt.jpg':['TMT 13 km shirt · 2025','Baju TMT 13 km · 2025'],
+    'trail-art-03-TMT-start-arch.jpg':['TMT start arch · 2025','Gerbang permulaan TMT · 2025']
+  };
+  for(const file of files){
+    const badge=/^(community|competition|client)-(\d+)-(.+)$/i.exec(file);
+    if(badge){
+      const type=badge[1].toLowerCase(),name=clean(badge[3]),item=build('div'),img=build('img');
+      img.src=url(file);img.loading='lazy';img.alt=type==='client'?name:'';
+      item.append(img);if(type!=='client')item.append(build('span','',name));
+      marks[type].append(item);
+      if(type==='client')document.getElementById('clients').hidden=false;
+    }
+    const org=/^mark-(msa|psa|sac|bsc|ssa)\.png$/i.exec(file);
+    if(org){
+      const mark=document.querySelector('[data-org="'+org[1].toLowerCase()+'"]');
+      const logo=build('img');logo.src=url(file);logo.loading='lazy';logo.alt='';mark.replaceChildren(logo);
+    }
+    const match=/^(uptown|bull|trail|corporate|msa|psa|bsc|sac|ssa|sports)-(art|photo)-(\d+)-(.+)$/i.exec(file);
+    if(!match)continue;
+    const key=match[1].toLowerCase(),kind=match[2].toLowerCase(),rank=Number(match[3]);
+    const title=()=>names[file]?lang(names[file][0],names[file][1]||names[file][0]):clean(match[4]);
+    sets[clubs[key]?'sports':key].push({file,key,kind,rank,title,src:url(file),credit:credits[file]});
+  }
+  // Use a self-contained, keyboard-accessible lightbox. One set of controls per project.
+  const zoom=build('dialog','zoom'),wrap=build('div','viewer'),bar=build('div','toolbar'),big=build('img'),largeTitle=build('strong');
+  zoom.id='project-zoom';largeTitle.id='zoom-title';zoom.setAttribute('aria-labelledby',largeTitle.id);
+  let active;
+  const iconButton=(sym,fn)=>{
+    const b=build('button','btn round',sym);b.type='button';b.onclick=fn;return b;
+  };
+  const close=iconButton('×',()=>zoom.close()),before=iconButton('‹',()=>active.go(-1)),after=iconButton('›',()=>active.go(1));
+  const nav=build('div','controls'),pos=build('span','position'),large=build('div','media');
+  nav.append(before,pos,after);bar.append(largeTitle,close);large.append(big);wrap.append(bar,large,nav);zoom.append(wrap);document.body.append(zoom);
+  zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
+  zoom.addEventListener('close',()=>{active=null;big.removeAttribute('src')});
+  zoom.onkeydown=e=>{if(e.key==='ArrowLeft')active.go(-1);if(e.key==='ArrowRight')active.go(1)};
+  function swipe(el,move){
+    let x,y;
+    el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+    el.addEventListener('touchend',e=>{
+      const d=e.changedTouches[0].clientX-x;
+      if(Math.abs(d)>45 && Math.abs(d)>1.5*Math.abs(e.changedTouches[0].clientY-y))move(d<0?1:-1);
+    },{passive:true});
+  }
+  swipe(large,d=>active.go(d));
+  for(const box of document.querySelectorAll('[data-deck]')){
+    const key=box.dataset.deck,items=sets[key];
+    if(!items?.length)continue;
+    items.sort((a,b)=>a.kind===b.kind?a.rank-b.rank:a.kind==='photo'?-1:1);
+    const frame=build('button','frame'),image=build('img'),label=build('span','expand','⤢'),bottom=build('div','below'),foot=build('div','slide-info'),type=build('small'),name=build('strong'),credit=build('a','ref');
+    const controls=build('div','controls'),number=build('span','position');
+    let cur=0,timer,visible=false,playing=key==='sports'&&!reduced.matches;
+    const deck={go};
+    const back=iconButton('‹',()=>go(-1)),next=iconButton('›',()=>go(1)),toggle=iconButton('',()=>{playing=!playing;draw();schedule()});
+    function schedule(){
+      clearInterval(timer);
+      if(items.length>1 && playing && visible && !document.hidden && !document.querySelector('dialog[open]'))timer=setInterval(()=>go(1,true),6500);
+    }
+    function draw(){
+      const item=items[cur],title=item.title(),text=(cur+1)+' / '+items.length;
+      if(image.getAttribute('src')!==item.src)image.src=item.src;
+      image.alt=title;
+      frame.setAttribute('aria-label',lang('Enlarge ','Besarkan ')+title);
+      frame.classList.toggle('photo',item.kind==='photo');
+      type.textContent=(item.kind==='photo'?lang('Event photo','Foto acara'):lang('Design','Reka bentuk'))+(clubs[item.key]?' · '+clubs[item.key]:'');
+      name.textContent=title;number.textContent=text;
+      credit.hidden=!item.credit;
+      if(item.credit){
+        credit.href=item.credit;credit.textContent=lang('Photo','Foto')+' · '+(item.credit===race?'SportsAsia':'Malaysia Strongestman')+' ↗';
+      }
+      back.setAttribute('aria-label',lang('Previous slide','Slaid sebelumnya'));next.setAttribute('aria-label',lang('Next slide','Slaid seterusnya'));
+      toggle.textContent=playing?'Ⅱ':'▶';toggle.setAttribute('aria-label',playing?lang('Pause slides','Jeda slaid'):lang('Play slides','Mainkan slaid'));
+      if(active===deck){
+        big.src=item.src;big.alt=title;largeTitle.textContent=title;pos.textContent=text;nav.hidden=items.length<2;
+        close.setAttribute('aria-label',lang('Close','Tutup'));before.setAttribute('aria-label',back.getAttribute('aria-label'));after.setAttribute('aria-label',next.getAttribute('aria-label'));
+      }
+    }
+    function go(d,auto=false){
+      if(!auto){playing=false;schedule()}
+      cur=(cur+d+items.length)%items.length;
+      draw();
+      if(!reduced.matches)image.animate([{opacity:.4},{opacity:1}],{duration:360});
+    }
+    frame.type='button';frame.onclick=()=>{active=deck;playing=false;schedule();draw();zoom.showModal()};
+    image.loading='lazy';label.setAttribute('aria-hidden','true');frame.append(image,label);
+    credit.target='_blank';credit.rel='noopener noreferrer';
+    foot.append(type,name,credit);controls.append(back,number,next,toggle);controls.hidden=items.length<2;
+    bottom.append(foot,controls);box.append(frame,bottom);box.hidden=false;
+    box.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
+    swipe(frame,go);
+    for(const jump of document.querySelectorAll('[data-slide]')){
+      const at=items.findIndex(item=>item.file===jump.dataset.slide);
+      if(at<0)continue;
+      jump.hidden=false;
+      jump.onclick=()=>{cur=at;frame.click()};
+    }
+    if(key==='sports')for(const [club,title] of Object.entries(clubs)){
+      const at=items.findIndex(item=>item.key===club);
+      if(at<0)continue;
+      const shortcut=build('button','ref');
+      const translate=()=>shortcut.textContent=lang('View gallery','Lihat galeri')+' ↗';
+      shortcut.type='button';translate();document.addEventListener('portfolio-language',translate);
+      shortcut.onclick=()=>{cur=at;frame.click()};
+      document.querySelector('[data-extras="'+club+'"]').append(shortcut);
+    }
+    document.addEventListener('portfolio-language',draw);document.addEventListener('visibilitychange',schedule);
+    if(reduced.addEventListener)reduced.addEventListener('change',()=>{if(reduced.matches){playing=false;schedule();draw()}});
+    if(window.IntersectionObserver)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()},{threshold:.2}).observe(box);
+    else{visible=true;schedule()}
+    draw();
+  }
+  window.dispatchEvent(new Event('resize'));
+}
+
 // Pages creates gallery.json from the published files. Local previews can supply an array of paths.
 (async function(){
   const dialog=document.getElementById('gallery'),media=dialog.querySelector('.media');
@@ -503,12 +847,13 @@ for(const button of document.querySelectorAll('.btn')){
     paths=await (await fetch('./gallery.json',{cache:'no-cache'})).json();
     if(!Array.isArray(paths))throw Error();
   }catch{
-    if(location.hostname!=='muhdnazmiyusof-brand.github.io')return;
+    if(location.hostname!=='muhdnazmiyusof-brand.github.io'){setupProjects(["Nazmi-Yusof-Resume.pdf", "bull-art-01-Stairwell-concept.jpg", "highlight-badminton.jpg", "highlight-happy.jpg", "highlight-leagues.jpg", "highlight-malaysia.jpg", "highlight-netball.jpg", "highlight-trainer.jpg", "mark-bfl.png", "mark-bnl.png", "mark-bsc.png", "mark-bull.png", "mark-bvl.png", "mark-frisbee.png", "mark-futsal.png", "mark-handball.png", "mark-msa.png", "mark-netball.png", "mark-pound.png", "mark-psa.png", "mark-rebound.png", "mark-sac.png", "mark-sportsasia.png", "mark-studio.png", "mark-uptown.png", "mark-volleyball.png", "msa-art-01-Malaysia-Strongest-Man-and-Woman-2025.jpg", "msa-art-02-KASUKE-Strongestman-2025.jpg", "msa-photo-01-A-Famosa-Melaka-2024.jpg", "msa-photo-02-Felda-Strongest-Man-2025.jpg", "nazmi-grey-polo-4f45a6c601.png", "psa-art-01-Pull-and-Flip-Challenge.jpg", "psa-photo-01-Putrajaya-Strongest-Man-and-Woman-2026.jpg", "trail-art-01-Tunggul-Melati-Trail-2025.jpg", "trail-art-02-TMT-13-km-shirt.jpg", "trail-art-03-TMT-start-arch.jpg", "trail-photo-01-Race-start-2026.webp", "trail-photo-02-On-the-course-2026.webp", "trail-photo-03-Event-partners-2026.webp", "uptown-art-01-Bangi-Netball-League.jpg", "uptown-art-02-Bangi-Futsal-League.jpg"]);return}
     try{
       const files=await (await fetch('https://api.github.com/repos/muhdnazmiyusof-brand/muhdnazmiyusof-brand.github.io/contents/')).json();
       paths=files.filter(f=>f.type==='file').map(f=>f.name);
-    }catch{return}
+    }catch{setupProjects(["Nazmi-Yusof-Resume.pdf", "bull-art-01-Stairwell-concept.jpg", "highlight-badminton.jpg", "highlight-happy.jpg", "highlight-leagues.jpg", "highlight-malaysia.jpg", "highlight-netball.jpg", "highlight-trainer.jpg", "mark-bfl.png", "mark-bnl.png", "mark-bsc.png", "mark-bull.png", "mark-bvl.png", "mark-frisbee.png", "mark-futsal.png", "mark-handball.png", "mark-msa.png", "mark-netball.png", "mark-pound.png", "mark-psa.png", "mark-rebound.png", "mark-sac.png", "mark-sportsasia.png", "mark-studio.png", "mark-uptown.png", "mark-volleyball.png", "msa-art-01-Malaysia-Strongest-Man-and-Woman-2025.jpg", "msa-art-02-KASUKE-Strongestman-2025.jpg", "msa-photo-01-A-Famosa-Melaka-2024.jpg", "msa-photo-02-Felda-Strongest-Man-2025.jpg", "nazmi-grey-polo-4f45a6c601.png", "psa-art-01-Pull-and-Flip-Challenge.jpg", "psa-photo-01-Putrajaya-Strongest-Man-and-Woman-2026.jpg", "trail-art-01-Tunggul-Melati-Trail-2025.jpg", "trail-art-02-TMT-13-km-shirt.jpg", "trail-art-03-TMT-start-arch.jpg", "trail-photo-01-Race-start-2026.webp", "trail-photo-02-On-the-course-2026.webp", "trail-photo-03-Event-partners-2026.webp", "uptown-art-01-Bangi-Netball-League.jpg", "uptown-art-02-Bangi-Futsal-League.jpg"]);return}
   }
+  try{setupProjects(paths)}catch(e){console.error(e)}
   for(const path of paths){
     const m=/^\/?(photo|design|video)-(\d+)-([^/]+)\.(jpg|jpeg|png|webp|mp4)$/i.exec(path);
     if(!m)continue;
@@ -562,12 +907,12 @@ function initPortfolioMotion(){
   const nav=document.querySelector('.nav');
   const groups=[...document.querySelectorAll(
     '.hero-copy > *, .portrait, .metric, #about > .eyebrow, .about-grid h2, .statement, '+
-    '.detail > p, .tag, .section-header > *, .case, .job, .work, .highlights, #brands > h3, .brand-links > div, '+
+    '.detail > p, .tag, .section-header > *, .case, .job, .work, .highlights, .brand-switch, .spotlight, .collection, .corp, .role-row, .event-gallery, #clients .wrap, '+
     '.skill-group, .summary-link, .cert-box, .contact .wrap > *, .footer .wrap'
   )].map(el=>({el,opacity:1}));
   const format=new Intl.NumberFormat('en-US');
   const counters=[];
-  for(const el of document.querySelectorAll('.metric strong, .case .num')){
+  for(const el of document.querySelectorAll('.metric strong, .case .num, .score')){
     const match=el.firstChild.textContent.match(/^(RM)?([\d,]+)(\+)?$/);
     if(!match)continue;
     const target=Number(match[2].replace(/,/g,''));

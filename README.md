@@ -1,6 +1,40 @@
-# Updating Nazmi’s creative portfolio
+# Updating Nazmi’s portfolio
 
-[View the portfolio](https://muhdnazmiyusof-brand.github.io/#work) · [Upload work](https://github.com/muhdnazmiyusof-brand/muhdnazmiyusof-brand.github.io/upload/main) · [Check publishing progress](https://github.com/muhdnazmiyusof-brand/muhdnazmiyusof-brand.github.io/actions)
+[Upload files](https://github.com/muhdnazmiyusof-brand/muhdnazmiyusof-brand.github.io/upload/main) · [Live brand projects](https://muhdnazmiyusof-brand.github.io/#brands) · [Clubs and associations](https://muhdnazmiyusof-brand.github.io/#sports) · [Check publication](https://github.com/muhdnazmiyusof-brand/muhdnazmiyusof-brand.github.io/actions)
+
+## Add to a project without editing code
+
+1. Export the finished artwork or photo as JPG, PNG or WebP. Use PNG for transparent logos. Only upload files you have permission to publish. This repository and its history are public.
+2. Rename a copy using the table. Keep the real file extension. Replace the example title and use a different number for each upload.
+3. Click **Upload files** above. Drag the copies into the main folder, enter a short description and select **Commit directly to the main branch**. Click **Commit changes**.
+4. Wait for the Pages deployment to finish. Refresh the website and select the relevant brand or association. The title comes from the filename and appears in both languages.
+
+| Where it appears | Example filename |
+| --- | --- |
+| Uptown Sports artwork | `uptown-art-03-League-Poster.png` |
+| Uptown Sports photography | `uptown-photo-01-Finals.jpg` |
+| Community logo | `community-09-Community-Name.png` |
+| League, tournament or cup logo | `competition-05-Cup-Name.png` |
+| Uptown corporate event photo | `corporate-photo-01-Sports-Day.jpg` |
+| Bull Fitness | `bull-art-02-Membership-Campaign.png` |
+| SportsAsia trail running | `trail-photo-04-Finish-Line.jpg` or `trail-art-04-Race-Bib.png` |
+| Malaysia Strongestman Association | `msa-photo-03-Championship.jpg` |
+| Putrajaya Strongestman Association | `psa-art-02-Event-Poster.png` |
+| Bull Strongestman Club | `bsc-photo-01-Training-Day.jpg` |
+| SportsAsia Athletic Club | `sac-art-01-Club-Jersey.png` |
+| Selangor Strongestman Association | `ssa-photo-01-Competition.jpg` |
+| Selangor association logo | `mark-ssa.png` |
+| Corporate client logo only | `client-01-Company-Name.png` |
+
+For any club or brand use `photo` for event photography and `art` for design work. Photos appear first. The sports carousel combines all clubs. A gallery shortcut appears beside each organisation with uploaded work. Company logos appear in a separate section after the first client logo upload. Use the real company name for accessibility. Upload only clients you can identify publicly.
+
+The logo gallery for clients and the Uptown corporate event photo carousel are separate. An event photo does not add a client logo. The named community and competition logos already on the site use `mark-` filenames. For new community and competition logos, use the table above.
+
+## Update your role, activity or marketing figures
+
+The site text is bilingual. For a wording change, share the organisation, exact role, dates, activities you led and the result with its reporting period. Include the event organiser’s report if a figure covers the whole event. To edit it manually, open [index.html](https://github.com/muhdnazmiyusof-brand/muhdnazmiyusof-brand.github.io/edit/main/index.html), find the existing phrase and change both the English text and its Malay translation in `data-ms`. Keep the HTML tags in place.
+
+## General creative galleries
 
 ## Add a photo, design or video
 
